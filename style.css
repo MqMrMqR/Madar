@@ -1005,3 +1005,134 @@ body .opt>div{min-width:0}
 .math .walkBox .mRow .mx{overflow:visible}
 .math .walkBox .prevEq .mx,.math .walkBox .mathPlane .mx{white-space:nowrap}
 .math.still .rbScale b,.math.still .rbStroke,.math.still .flowRule span,.math.still .pairs span{animation:none}
+
+.beginLesson{padding:20px 0 4px;scroll-margin-top:14px}
+.beginLesson .walkBar strong{font-size:14px;color:var(--green)}
+.beginLesson .walkRail{margin:11px 0 22px}
+.beginLesson .board{min-height:225px}
+.openTitle{font-weight:650;font-size:clamp(19px,2vw,23px);line-height:1.65;margin:0 0 8px;color:var(--ink)}
+.beginLesson .boardLine,.math .walkBox .boardLine{font-weight:400;line-height:2;color:var(--ink)}
+.math .beginLesson .mathPlane,.math .beginLesson .prevEq{font-size:21px;line-height:1.8;text-align:center;margin:6px 0}
+.math .beginLesson .mathPlane{background:var(--soft);padding:10px 12px}
+.math .beginLesson .mRow.eq{line-height:1.95;color:var(--ink);padding:4px 0;margin:0;background:none;overflow:visible}
+.math .beginLesson .prevEq .mRow.eq{color:var(--muted);font-size:17px}
+.math .beginLesson .walkControls{border-top:1px solid var(--border);padding-top:15px}
+.math .beginLesson .walkControls .btn{font-size:14px}
+.math .beginLesson .walkControls{gap:6px}
+.math .beginLesson .walkControls .textbtn{padding-inline:0}
+.beginArt{display:block;margin:8px auto;max-height:196px;width:min(100%,360px)}
+.pairDisplay{display:flex;justify-content:center;align-items:center;gap:25px;margin:13px auto 20px;max-width:100%;color:var(--ink);flex-wrap:wrap}
+.pairDisplay table{font:20px/1.5 Cambria,serif;letter-spacing:.01em;text-align:center;border:1px solid var(--border);border-spacing:0;border-radius:12px;overflow:hidden;min-width:min(56%,240px);background:var(--card)}
+.pairDisplay :is(td,th){padding:4px 15px;text-align:center;min-width:65px}
+.pairDisplay th{font:600 16px/1.6 Cambria,serif;background:var(--soft);color:var(--green)}
+.pairDisplay td{border-top:1px solid var(--border)}
+.pairDisplay tr>:first-child{border-right:1px solid var(--border)}
+.pairDisplay tr td:first-child{color:var(--green);font-weight:600}
+.pairDisplay.clash tbody td:first-child{background:var(--soft)}
+.pairDisplay.clash tbody td:nth-child(2){color:var(--red);font-weight:700}
+.pairKey{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.pairKey b{font:600 17px Cambria,serif;margin-inline-end:5px;direction:ltr;unicode-bidi:isolate;color:var(--ink)}
+.pairKey span:first-child b{color:var(--green)}
+.easyTry,.openFoot,.predict,.methodTabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.easyTry,.openFoot{justify-content:space-between}
+.easyTry{margin:17px 0 12px}
+.easyTry button{font-size:14px}
+.openFoot .textbtn{font-size:14px;padding:5px 0}
+.math .openFoot{margin-bottom:18px}
+.predict{margin:12px 0}
+.predict button{flex:1;min-width:90px;font-size:16px;justify-content:center;padding-block:10px}
+.math .predict button:disabled{opacity:.65}
+.math .predict button.got{opacity:1;border:2px solid var(--green)}
+.math .predict button.miss{background:var(--bg);color:var(--muted)}
+.whyGuess:not(:empty){padding:10px 16px;line-height:1.9;border-inline-start:3px solid var(--green);margin-block:15px;background:var(--bg);border-radius:8px}
+.whyGuess strong{color:var(--green);display:block;margin-bottom:5px}
+.methodTabs{background:var(--bg);padding:4px;border-radius:12px;margin:0 0 16px;gap:5px}
+.math .methodTabs button{flex:1;background:none;border:none;display:flex;justify-content:center;gap:7px;align-items:center;font-size:14px;padding:9px 5px;font-weight:500;white-space:nowrap;border-radius:9px;color:var(--muted);cursor:pointer}
+.math .methodTabs button.current{background:var(--card);box-shadow:0 1px 4px #0f413d19;color:var(--green)}
+.math .fnPanel .openTitle{font-size:18px}
+.math .fnPanel .walkCalc{margin-top:13px}
+.math .walkCalc .easyCalc{white-space:nowrap}
+.math .walkBox .btn.easyCalc{font-size:13px;min-height:41px}
+.math article:has(.beginLesson)>.end{display:none}
+.math .beginLesson .boardLine .mRow,.math .predict .mRow{background:none;white-space:normal;overflow:visible}
+.math .predict .mRow.eq{font-size:17px}
+.math .beginLesson .mRow.eq>.mx{white-space:nowrap}
+.beginLesson button:focus-visible,.fnPanel button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.math .calcLayer .keyNote{height:auto;line-height:1.75}
+.math .keyStrip kbd{flex-shrink:0}
+.math .keyStrip kbd[data-i]{cursor:pointer}
+.math .keyNote .pairDisplay{font-size:13px;margin:5px auto}
+.math .keyNote .pairDisplay td,.math .keyNote .pairDisplay th{font-size:15px;padding:1px 10px}
+@media(max-width:670px){
+ .beginLesson{padding-top:12px}
+ .beginLesson .walkBar,.beginLesson .walkBar strong{font-size:13px}
+ .beginLesson .walkRail{margin:9px 0 14px}
+ .math .beginLesson .walkControls .btn{font-size:13px;padding-inline:12px}
+ .math .beginLesson .mathPlane{font-size:19px}
+ .pairDisplay{gap:11px}
+ .pairDisplay table{font-size:18px}
+ .pairDisplay :is(td,th){padding:3px 11px;min-width:50px}
+ .pairKey,.openFoot .textbtn,.easyTry button{font-size:13px}
+ .math .methodTabs button{font-size:13px}
+ .math .openFoot{gap:7px;margin:0}
+ .math .beginLesson .boardLine{font-size:16px}
+ .math .fnPanel .walkCalc{flex-direction:column}
+ .math .fnPanel .walkCalc span{line-height:1.7}
+ .math .easyTry .easyCalc{padding-inline:11px}
+ .math .beginLesson .walkControls{margin-top:14px;padding-top:11px}
+}
+@media(max-width:400px){.math .methodTabs button svg{display:none}.math .beginLesson .walkControls .btn{padding-inline:8px}.math .beginLesson .walkControls a.btn svg{display:none}.math .openFoot .textbtn{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+ .math:not(.still) .pairDisplay tbody tr{animation:putDown .44s ease-out both}
+ .math:not(.still) .pairDisplay tbody tr:nth-child(2){animation-delay:.12s}
+ .math:not(.still) .pairDisplay tbody tr:nth-child(3){animation-delay:.24s}
+ .math:not(.still) .pairDisplay tbody tr:nth-child(4){animation-delay:.36s}
+ .math:not(.still) .beginArt path{stroke-dasharray:720;animation:openDraw 1.25s ease-out}
+ @keyframes openDraw{from{stroke-dashoffset:720}to{stroke-dashoffset:0}}
+}
+.math .reader .pairDisplay table,.math .pairDisplay table{width:clamp(118px,58%,248px);min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:11px;display:table;overflow:hidden}
+.math .reader .pairDisplay :is(td,th),.math .pairDisplay :is(td,th){padding:3px 4px;border-color:var(--border);line-height:1.4;text-align:center}
+.math .pairDisplay .pairKey{align-self:center}
+.math .pairDisplay .pairKey b{display:inline-block}
+.math .pairDisplay .pairKey span{white-space:nowrap}
+.math .reader article:has(.beginLesson){padding-block:26px}
+.math .reader article:has(.beginLesson) h2{margin-block:5px}
+.math .beginLesson{padding-top:9px}
+.math .beginLesson .walkRail{margin:10px 0 14px}
+.math .beginLesson .walkControls{margin:12px 0 8px;padding-top:12px}
+.math .beginLesson .easyTry{margin-top:8px}
+.math .beginLesson .openTitle{line-height:1.45;margin-bottom:7px}
+.math .beginLesson .boardLine{line-height:1.87;padding-bottom:2px}
+.math .beginLesson .pairDisplay{margin:8px 0 14px}
+.math .beginLesson .btn.easyCalc{min-height:41px;padding:7px 14px}
+.math .beginLesson .walkControls .btn{text-align:center}
+@media(max-width:670px){
+ .math .reader article:has(.beginLesson){padding-block:12px}
+ .math .reader article:has(.beginLesson)>.kicker{display:none}
+ .math .reader article:has(.beginLesson)>.teachModes{margin-block:10px 6px}
+ .math .reader article:has(.beginLesson) .beginLesson{padding-top:9px}
+ .math .reader article:has(.beginLesson) .walkRail{margin:8px 0 12px}
+ .math .reader article .pairDisplay :is(td,th){padding:2px 4px}
+ .math .beginLesson .boardLine{line-height:1.85}
+ .math .beginLesson .openTitle{font-size:18px}
+ .math .beginLesson .btn.easyCalc{padding:7px 9px}
+ .math .walkBox.fnPanel .pairDisplay table{width:53%}
+ .math .pairDisplay .pairKey{font-size:12px}
+ .math .pairDisplay .pairKey b{font-size:15px}
+ .math .reader article .pairDisplay{margin:10px 0}
+ .math .openFoot a.textbtn{font-size:12px}
+ .math .tSwitch{margin-bottom:10px}
+}
+.math .strikePair{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;white-space:nowrap}
+.math .walkBox .openTitle{font-size:17px;line-height:1.7}
+.math .walkBox .openTitle .mRow{font-weight:600}
+.math .keyControls [hidden]{display:none}
+.math .calcLayer .keyControls{gap:6px;justify-content:flex-start}
+.math .calcLayer .keyControls .btn{padding-inline:12px}
+.math .calcLayer .keyControls [data-click=skipKeys]{border:1px solid var(--green)}
+@media(max-width:700px){
+.math .calcLayer .keyControls{gap:4px;justify-content:space-between;flex-wrap:wrap}
+.math .calcLayer .keyControls .btn{padding-inline:8px;font-size:13px;min-height:38px}
+.math .calcLayer .keyControls .round{width:33px;height:33px}
+}
+@media(max-width:380px){.math .calcLayer .keyControls .btn{font-size:12px;padding-inline:5px}.math .calcLayer .keyControls{gap:3px}}
