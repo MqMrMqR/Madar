@@ -3313,6 +3313,19 @@ document.addEventListener('click',e=>{
  let [action,k,z,w]=b.dataset.click.split(' '),u=+k,l=+z,m=+w,r=state.runs[k];
  switch(action){
  case 'skipKeys':break;
+ case 'pairCase':{
+  const host=b.closest('.examples').parentElement
+  b.closest('.examples').outerHTML=casePanel(u,true)
+  host.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  break
+ }
+ case 'tryTable':{
+  const box=b.closest('.fnPanel')
+  box.dataset.part=String(u)
+  stepFn(box,'repeatMove')
+  box.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+  break
+ }
  case 'chooseMethod':switchMethod(b,u);break;
  case 'openStep':openingChange(b,u);break;
  case 'guess':guess(b,u);break;
@@ -3417,7 +3430,7 @@ function setSubject(){
  const theme=state?.theme,still=state?.still
  state=cached[key]||{seen:{},answers:{},saved:{},runs:{},theme:'light'}
  try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{memory=true}
- if(mat){all=base.slice();keepReviewOnly(state)}
+ if(mat){all=base.slice();keepReviewOnly(state);$('footer span').textContent='مدار   /   '+subject}
  cached[key]=state
  if(theme){state.theme=theme;state.still=still;save()}
 }
@@ -3692,7 +3705,7 @@ function mDiagram(id){return mathMedia[id]?`<img class="mDiagram" src="${mathMed
 function mBefore(id){return `<div class="mBefore">${bookButton(id)}</div>`}
 function bookButton(id){return btn('redOriginal '+id,ic('book',15)+' نصّ الكتاب','textbtn bookButton')}
 function tSwitch(u,l){
- return `<div class="tSwitch">${ic('book',17)}<select aria-label="دروس الفصل" id="tMobile">${lessons[u].map((_,j)=>`<option value="lesson/${u}/${j}" ${j===l?'selected':''}>${ar(j+1)}. ${ltitle(u,j)}</option>`).join('')}</select>${link('unit/'+u+'/2','المفردات')}</div>`
+ return `<div class="tSwitch">${ic('book',17)}<select aria-label="دروس الفصل" id="tMobile">${lessons[u].map((_,j)=>`<option value="lesson/${u}/${j}" ${j===l?'selected':''}>${state.seen[u+'-'+j]?'✓ ':''}${ar(j+1)}. ${ltitle(u,j)}</option>`).join('')}</select>${link('unit/'+u+'/2','المفردات')}</div>`
 }
 document.addEventListener('change',e=>{if(['tMobile','tExamples'].includes(e.target.id))location.hash=prefix+e.target.value})
 function bookItems(u,l){
@@ -3741,7 +3754,7 @@ function matchTerm(el,j){
  fitMath()
 }
 function bookLink(id){
- return link(questionPath(id),`${ar(bookNo(id))}`,'qNum redNum '+(state.answers[id]===false?'notYet':state.answers[id]?'passed':''))
+ return link(questionPath(id),`${state.walked?.[id]?'✓ ':''}${ar(bookNo(id))}`,'qNum redNum '+(state.answers[id]===false?'notYet':state.answers[id]?'passed':''))
 }
 function bookIndex(u,l){
  return `<div class="bookIndex">${notesAt(u,l).map(([list,t])=>`<section><h3>${t}</h3><div class="redNums">${list.map(bookLink).join('')}</div></section>`).join('')}</div>`
@@ -3752,20 +3765,136 @@ function teacherQuestion(id){
  return `<div class="tQuestion"><div class="tSource"><span>${mInfo(id)}</span>${bookButton(id)}</div>${mfmt(q+full)}${mDiagram(id)}</div>`
 }
 
-function bookPair(id){
- return ['1-11','1-12','1-13','1-14'].includes(id)
+
+function casePanel(i,interactive=false){
+ const [title,explain,rows,answer]=pairsCases[i]
+ const labels=['الجواب مكرّر','الزوج مكرّر','جوابان لـ٥','النمط تغيّر']
+ return `<div class="examples">${interactive?`<div class="caseTabs">${labels.map((label,j)=>`<button type="button" data-click="pairCase ${j+1}" aria-pressed="${i===j+1}">${label}</button>`).join('')}</div>`:''}
+ <div aria-live="polite">${interactive?`<strong>${title}</strong>`:''}
+ ${pairScreen('1-13',rows,i)}
+ ${interactive?`<div>${explain}</div>`:''}
+ <div class="caseAnswer ${i===3?'conflict':''}">${answer}</div></div></div>`
 }
-function pairScreen(id,rows){
+function solveSelect(id,i,modal){
+ return `<label class="chooseSeed">بداية البحث <select dir="ltr" data-seed="${id}" data-modal="${+modal}" aria-label="اختر البداية في SOLVE">${startNums.map((n,j)=>`<option value="${j}" ${i===j?'selected':''}>${String(n).replace('-','−')}</option>`).join('')}</select></label>`
+}
+function seedTrial(id,i=0){
+ const v=startNums[i],root=id==='both'?2:5,res=v<0?-root:root
+ return `<div class="trial"><div class="trialRow">${solveSelect(id,i,false)}<bdi dir="ltr">SOLVE → ${String(res).replace('-','−')}</bdi></div>
+ <div aria-live="polite">${v===res?'بدأت بالحل نفسه. ':''}في هذه المعادلة، جرّب ٢ أو ٤ أو ٩ وستصل إلى ${ar(root)}. ابدأ بسالبها وستصل إلى سالب ${ar(root)}. الصفر بداية غير مضمونة، فقد يتعذّر على الآلة إيجاد حلّ.</div>
+ ${id==='both'?'<div>لو غيّرنا الـ٤ في المعادلة نفسها إلى ٩، نبحث عن عدد مربّعه ٩. الحلّان الآن ٣ وسالب ٣.</div>':''}
+ <div class="easyTry">${fnAction(id,i)}</div></div>`
+}
+document.addEventListener('change',e=>{
+ const el=e.target,id=el.dataset?.seed
+ if(!mat||!id)return
+ const i=+el.value
+ if(el.dataset.modal==='1')return keyDemo(id,i)
+ const host=el.closest('.trial').parentNode
+ el.closest('.trial').outerHTML=seedTrial(id,i)
+ host.querySelector('[data-seed]').focus({preventScroll:true})
+})
+function tableTrial(id,part){
+ const [params,values,text,eq]=otherTable[id]
+ const opts=[baseTable[id],params],selected=opts[part]
+ const fmt=n=>String(n).replace('-','−')
+ return `<div class="trial"><div class="caseTabs" dir="ltr">${opts.map((a,j)=>`<button data-click="tryTable ${j}" aria-pressed="${j===part}" dir="ltr">${a.map(fmt).join(' , ')}</button>`).join('')}</div>
+ <div class="rangeLabels" dir="ltr">${['Start','End','Step'].map((key,j)=>`<span>${key} = <b>${fmt(selected[j])}</b></span>`).join('')}</div>
+ ${pairScreen(id,part?values:null)}
+ <div>${part?text:'الرقم الأول للبداية، والثاني للنهاية، والثالث كم نزيد في كل صف. بدّل الأرقام في الأعلى وقارن.'}</div>
+ ${part?`<div class="mathPlane">${mfmt(eq)}</div>`:''}
+ <div class="trialNote">نختار الأعداد هنا للتجربة. إذا حدّد السؤال مدخلات أو فترة، التزم بها.</div></div>`
+}
+function keyLine(id,part=0){
+ const seq=part?extraKeys[id][part-1][0]:(demoKeys[id]||mathKeys[id])[0]
+ return `<div dir="ltr" class="typeLine">${seq.map(k=>`<kbd>${labelsM[k]||k}</kbd>`).join('')}</div>`
+}
+function inlineGuide(id,i){
+ if(!mathKeys[id]||bookPair(id))return ''
+ const at=id==='1-18'?4:id==='1-16'?2:mathSteps[id].length-1
+ if(i!==at)return ''
+ const caption=id==='1-16'?'أدخل الدالة الأصلية عند سالب ٦':id==='1-18'?'اقسم ٣ على ٦ بالآلة':id.startsWith('3-')&&bookNo(id)>=24&&bookNo(id)<=29?'للتأكّد بعد الحلّ دون آلة':'اكتب على الحاسبة من اليسار'
+ return `<div class="inKeys"><strong>${ic('grid',15)} ${caption}</strong>${keyLine(id)}
+ ${id==='1-18'?'':`<div>${id==='1-16'?'الناتج ٥٨. في الخطوة التالية عوّض بـ٢ في كل اختيار وقارن الناتج بهذا العدد.':keyWhy[id][1]}</div>`}</div>`
+}
+function contrast(id){
+ const c=compareCases[id]
+ if(!c)return ''
+ return `<div class="comparison"><strong>${c[0]}</strong><div>${mfmt(c[1])}</div>${c[2]?`<div class="mathPlane">${mfmt(c[2])}</div>`:''}</div>`
+}
+function completion(u,l){
+ const items=bookItems(u,l),n=items.filter(k=>state.walked?.[k]).length,done=state.seen[u+'-'+l]
+ const left=items.find(k=>!state.walked?.[k])
+ return `<div class="completion ${done?'isDone':''}" role="status"><span>${done?ic('check',17)+' اكتمل الدرس':'شرح الأسئلة'}${n===items.length||!done?' · '+ratio(n,items.length):''}</span>
+ ${!done&&left&&n&&state.read!==questionPath(left)?link(questionPath(left),'أكمل من '+mLabel(left),'textbtn'):''}
+ <div class="lessonRail"><i style="width:${done?100:n*100/items.length}%"></i></div></div>`
+}
+function flowSync(box,last){
+ const button=box.querySelector('[data-click=walkNext]'),id=box.dataset.id
+ delete button.dataset.flow
+ if(!last)return
+ const u=unit(id),l=Q(id)[1],all=bookItems(u,l),pos=all.indexOf(id),key=u+'-'+l
+ const next=all[pos+1],pager=box.closest('.focusDialog')?.querySelector('.solutionPager>*:last-child')
+ const onward=(label,path)=>{button.dataset.flow=path;button.innerHTML=label+' '+ic('arrow',15)}
+ if(box.closest('.feedback')){
+   const foot=document.querySelector('.footq button:last-child')
+   if(foot)onward(foot.dataset.click.startsWith('end ')?'عرض النتيجة':'السؤال التالي','quiz')
+   return
+ }
+ if(!box.closest('.tCase')){
+   if(pager)onward(next?'السؤال التالي · '+mLabel(next):'العودة','dialog')
+   return
+ }
+ state.walked??={}
+ state.walked[id]=true
+ const remaining=all.find(k=>!state.walked[k])
+ if(!remaining)state.seen[key]=true
+ save()
+ const article=box.closest('article')
+ const picker=article.querySelector('#tExamples')
+ if(picker&&!picker.selectedOptions[0].textContent.startsWith('✓'))picker.selectedOptions[0].textContent='✓ '+picker.selectedOptions[0].textContent
+ article.querySelector('.completion').outerHTML=completion(u,l)
+ if(state.seen[key]){
+   const side=article.closest('.reader')?.querySelector('.side .selected')
+   if(side)side.innerHTML=ic('check',16)+' '+ltitle(u,l)
+   const mobile=document.querySelector('#tMobile')?.selectedOptions[0]
+   if(mobile)mobile.textContent='✓ '+ltitle(u,l)
+ }
+ let to=next
+ if(!to&&remaining&&!state.seen[key])to=remaining
+ const later=l+1<lessons[u].length
+ if(to)onward((to!==next?'أكمل من ':isVocab(to)?'المفردات · ':'السؤال التالي · ')+mLabel(to),questionPath(to))
+ else onward(later?'الدرس التالي':'مراجعة الفصل',later?`lesson/${u}/${l+1}`:`unit/${u}/1`)
+ if(!remaining&&!next)box.querySelector('.board').insertAdjacentHTML('beforeend',`<div class="allDone">${ic('check',19)} اكتمل الدرس · ${ltitle(u,l)}</div>`)
+}
+function proceed(el){
+ const path=el.dataset.flow
+ if(path==='quiz')return document.querySelector('.footq button:last-child')?.click()
+ if(path==='dialog'){
+  const next=el.closest('.focusDialog').querySelector('.solutionPager>*:last-child')
+  return next.matches('button')?next.click():close()
+ }
+ go(path)
+}
+
+
+function bookPair(id){
+ return ['1-11','1-12'].includes(id)
+}
+function pairScreen(id,rows,example=0){
  const formula=['1-11','1-12'].includes(id)
  rows=rows||({'1-11':[[0,-9],[2,-6],[4,-3]],'1-12':[[-5,-1],[-4,0],[-3,1]],'1-13':[[5,7],[7,9],[9,11],[11,13]],'1-14':[[0,2],[0,-2]]})[id]
  const display=n=>String(n).replace('-','−')
- const clash=rows.some(([x,y])=>rows.some(([xx,yy])=>x===xx&&y!==yy))
- return `<div class="pairDisplay ${clash?'clash':''}"><table dir="ltr" aria-label="المدخل والجواب"><thead><tr><th>X</th><th>${formula?'F(X)':'Y'}</th></tr></thead><tbody>${rows.map(([x,y])=>`<tr><td>${display(x)}</td><td>${display(y)}</td></tr>`).join('')}</tbody></table><div class="pairKey"><span><b>X</b> المدخل</span><span><b>${formula?'F(X)':'Y'}</b> الجواب</span></div></div>`
+ const clash=!example&&rows.some(([x,y])=>rows.some(([xx,yy])=>x===xx&&y!==yy))
+ return `<div class="pairDisplay ${clash?'clash':''}"><table dir="ltr" aria-label="المدخل والجواب"><thead><tr><th>X</th><th>${formula?'F(X)':'Y'}</th></tr></thead><tbody>${rows.map(([x,y])=>`<tr><td class="${(example===2||example===3)&&x===5?'observe':''}">${display(x)}</td><td class="${(example===1&&y===11||[2,3].includes(example)&&x===5||example===4&&y===14)?'observe':''}">${display(y)}</td></tr>`).join('')}</tbody></table><div class="pairKey"><span><b>X</b> المدخل</span><span><b>${formula?'F(X)':'Y'}</b> الجواب</span></div></div>`
 }
-function fnAction(id){
- return btn('keyDemo '+id,ic('play',17)+' جرّب على الحاسبة','btn easyCalc')
+function fnAction(id,part=0){
+ return btn('keyDemo '+id+(part?' '+part:''),ic('play',17)+' جرّب على الحاسبة','btn easyCalc')
 }
 function examplePicture(name){
+ if(name==='practice')return casePanel(1,true)
+ if(name.startsWith('example'))return pairScreen('1-13',pairsCases[+name.at(-1)][2],+name.at(-1))
+
  const line=(d,c='currentColor',w=2)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`
  const color='var(--green)',gold='#ce671f'
  const dot=(x,y,hole=false)=>`<circle cx="${x}" cy="${y}" r="5" fill="${hole?'var(--card)':gold}" stroke="${gold}" stroke-width="2.3"/>`
@@ -3802,7 +3931,7 @@ function opening(key,route,index,first){
  index=Math.max(0,Math.min(n,index||0))
  const test=index===n,last=test&&key==='extra',previous=c.steps[index-1]
  const [heading,para,eq,demo='']=test?['جرّب قبل سؤال الكتاب',c.check[0],c.check[1]]:c.steps[index]
- const source=key==='M1-0'&&index<4?index<2?'1-13':'1-14':null
+ const source=key==='M1-0'?(index===0?'1-13':index===2?'1-14':null):null
  const art=demo.startsWith(':')?demo.slice(1):eq?.startsWith(':')?eq.slice(1):''
  const action=demo&&!art
  const url=route+(key==='extra'?'/base':'/begin')+index
@@ -3820,7 +3949,7 @@ function opening(key,route,index,first){
  ${eq&&!eq.startsWith(':')?`<div class="mathPlane">${mfmt(eq)}</div>`:''}
  ${source==='1-14'&&index===2?studyArt('1-14',1,false):art?examplePicture(art):source?pairScreen(source):''}
  ${test?`<div class="predict">${[0,1].map(j=>btn('guess '+j,mfmt(c.check[j+2]),'btn soft')).join('')}</div><div class="whyGuess"></div>`:''}
- ${action?`<div class="easyTry">${fnAction(demo)}${demoKeys[demo]?'':bookButton(demo)}</div>`:source?`<div class="easyTry">${fnAction(source)}${bookButton(source)}</div>`:''}</div>
+ ${['both','square'].includes(demo)?seedTrial(demo):action?`<div class="easyTry">${fnAction(demo)}${demoKeys[demo]?'':bookButton(demo)}</div>`:source?`<div class="easyTry">${bookButton(source)}</div>`:''}</div>
  <div class="walkControls">${index?btn('openStep -1',ic('back',15)+' السابق','textbtn'):'<span></span>'}${control}</div></section>`
 }
 function openingChange(el,by){
@@ -3855,14 +3984,15 @@ function tutorLesson(u,l,mode){
  const current=/^\d+$/.test(mode)?(u+1)+'-'+mode:legacyExamples[key]?.[+mode.slice(1)-1]
  const first=list[0],isIntro=!mode||extraPage||/^begin\d+$/.test(mode)
  const id=list.includes(current)?current:first,at=list.indexOf(id)
- const nav=`<div class="lessonModes teachModes">${link(route,ic('book',17)+' من الصفر',isIntro?'current':'')}${link(route+'/index',ic('stack',17)+' فهرس الأسئلة',mode==='index'?'current':'')}${link('unit/'+u+'/2',ic('flip',17)+' المفردات')}</div>`
+ if(!isIntro&&mode!=='index')state.read=questionPath(id)
+ const nav=completion(u,l)+`<div class="lessonModes teachModes">${link(route,ic('book',17)+' من الصفر',isIntro?'current':'')}${link(route+'/index',ic('stack',17)+' فهرس الأسئلة',mode==='index'?'current':'')}${link('unit/'+u+'/2',ic('flip',17)+' المفردات')}</div>`
  const foundation=link('lesson/0/0/base0','تأسيس · كيف أطلع قيمة x؟','textbtn')
- if(mode==='index')return nav+`<p class="rbHint">اختر رقم السؤال عشان تشوف حلّه خطوة خطوة.</p>`+bookIndex(u,l)
+ if(mode==='index')return nav+`<p class="rbHint">افتح أي سؤال لتشوف حلّه. علامة ✓ تعني أنك وصلت لآخر خطوة في شرحه.</p>`+bookIndex(u,l)
  if(isIntro)return nav+`<div class="beginWrap">${opening(extraPage?'extra':key,route,parseInt(mode.replace(/^\D+/,''),10),first)}
  <div class="openFoot">${extraPage?link(route,'الرجوع للدوال','textbtn'):key==='M1-0'?foundation:link(route+'/index','كل أسئلة الدرس','textbtn')}${link(questionPath(first),'ابدأ بسؤال الكتاب · '+mLabel(first)+' '+ic('arrow',15),'textbtn')}</div></div>`
- state.read=questionPath(id);save()
+ save()
  const jump=n=>link(questionPath(list[n]),(n<at?'السؤال السابق':'السؤال التالي')+' · '+mLabel(list[n]),'textbtn')
- const menu=list.map((k,i)=>`<option value="${questionPath(k)}" ${i===at?'selected':''}>${mLabel(k)} · ${isVocab(k)?'اختبر مفرداتك':ideaFor(k)[1]}</option>`).join('')
+ const menu=list.map((k,i)=>`<option value="${questionPath(k)}" ${i===at?'selected':''}>${state.walked?.[k]?'✓ ':''}${mLabel(k)} · ${isVocab(k)?'اختبر مفرداتك':ideaFor(k)[1]}</option>`).join('')
  return nav+`<section class="teaching redTeacher">
  <div class="tPicker"><label for="tExamples">اختر سؤالًا</label><select id="tExamples">${menu}</select></div>
  <div class="tCase" data-question="${id}">${teacherQuestion(id)}${walkPanel(id)}</div>
@@ -3876,27 +4006,17 @@ const chooseFunction={
   ['وش أكتب في TABLE؟','الآلة تطلب قاعدة لحساب y. في اليسار عندنا ناقص 2y، فنضيف 2y للجهتين. تختفي من اليسار وتصير موجبة في اليمين.','3x − 2y + 2y = 18 + 2y//3x = 18 + 2y'],
   ['وش نسوي بالـ١٨؟','نبي نترك 2y وحدها على اليمين، فنطرح ١٨ من الجهتين. اختفت من اليمين وظهرت على اليسار بسالب.','3x − 18 = 18 − 18 + 2y//3x − 18 = 2y'],
   ['نحتاج y واحدة','اقسم الجهتين على ٢. هذا الكسر هو اللي تكتبه في الآلة. حط البسط كله بين قوسين قبل ما تضغط قسمة.','y = {3x−18:2}'],
-  ['ليش هذي الأرقام؟','السؤال ما أعطانا رقمًا للمدخل. اخترنا ٠ و٢ و٤ عشان تطلع القسمة على ٢ سهلة. ابدأ من ٠، وقف عند ٤، وزد ٢ في كل صف.','Start = 0   ,   End = 4   ,   Step = 2'],
+  ['ليش هذي الأرقام؟','السؤال ما أعطانا رقمًا للمدخل. اخترنا ٠ و٢ و٤ عشان تسهل القسمة على ٢. هل ينفع نبدأ من ٠ ونوقف عند ٢ ونزيد ١؟','Start = 0   ,   End = 4   ,   Step = 2'],
   ['كيف أقرأ الجواب؟','اقرأ كل صف من اليسار. عند ٠ ظهر سالب ٩ لأن ثلاثة في صفر تساوي صفرًا، ونطرح ١٨ ثم نقسم على ٢.','{3×0−18:2} = −9'],
   ['وش أختار في الاختبار؟','اختَر دالة. عند أي مدخل نضرب في ٣، نطرح ١٨ ثم نقسم على ٢. كل عملية تعطي عددًا واحدًا. الجدول يوضح أمثلة، والقاعدة تضمن النتيجة لكل مدخل.']
  ],
  '1-12':[
-  ['وش تغيّر عن السؤال السابق؟','هنا y عليها ٣ صغيرة. معناها نضرب العدد في نفسه ثلاث مرات. عشان نخلي المكعّب وحده نضيف x للجهتين.','y³ − x + x = 4 + x//y³ = 4 + x'],
+  ['وش تغيّر عن السؤال السابق؟','هنا y عليها ٣ صغيرة. معناها نضرب ثلاث نسخ من العدد معًا. عشان نخلي المكعّب وحده نضيف x للجهتين.','y³ − x + x = 4 + x//y³ = 4 + x'],
   ['أي زر يفكّ التكعيب؟','الجذر التكعيبي. في TABLE اضغط SHIFT ثم زر الجذر. اكتب داخله ٤ زائد X. أدخل الحرف بالضغط على ALPHA ثم القوس الأيمن.','y = ∛[4+x]'],
   ['وش أختار للجدول؟','نبغى نجرب ما تحت الجذر بالسالب والصفر والموجب. اخترنا سالب ٤ لأنه يلغي الـ٤. العدد اللي قبله سالب ٥ واللي بعده سالب ٣.','Start = −5   ,   End = −3   ,   Step = 1'],
   ['اقرأ الصفوف','العمود الأول للمدخل والثاني للجواب. جرّب أول صف بيدك. ٤ زائد سالب ٥ تساوي سالب ١. جذرها التكعيبي سالب ١ أيضًا.','(−1) × (−1) × (−1) = −1'],
   ['وش أختار؟','دالة. التكعيب يحافظ على إشارة العدد. لكل قيمة تحت الجذر التكعيبي جواب حقيقي واحد، حتى لما تكون سالبة.']
  ],
- '1-13':[
-  ['من وين أبدأ؟','انسخ جدول السؤال في عمودين بالحاسبة، أو اقرأه مباشرة. ننظر للعمود X أولًا. هل تكرّر فيه نفس العدد؟'],
-  ['اقرأ كل صف','مقابل ٥ نلقى ٧ ومقابل ٧ نلقى ٩. هل تكرّر المدخل ٧؟ لا. مرّة كان جوابًا في عمود Y ومرّة مدخلًا في عمود X.'],
-  ['وش أختار؟','دالة. راجعنا الصفوف الأربعة كلها. ما لقينا مدخلًا واحدًا أمامه جوابان مختلفان.']
- ],
- '1-14':[
-  ['كيف أحوّل الرسم إلى أرقام؟','مرّر إصبعك على الخط الرأسي اللي في منتصف الرسم. هنا x تساوي صفرًا. الخط يقطع المنحنى فوق المركز بمربعين وتحته بمربعين.','x = 0'],
-  ['وش أكتب في الآلة؟','سجّل المدخل ٠ مرتين. الارتفاع الأول موجب ٢، والثاني سالب ٢. كل صف يمثّل نقطة من الرسم.','(0, 2)   ,   (0, −2)'],
-  ['وش أختار؟','ليست دالة. نفس X وهو ٠ أعطانا جوابين مختلفين في Y. يكفي هالمدخل الواحد، وما تحتاج تجرّب أي مدخل ثاني.']
- ]
 }
 function functionPanel(id){
  return `<section class="walkBox fnPanel" data-id="${id}" data-stage="0">${functionStep(id,0)}</section>`
@@ -3904,18 +4024,21 @@ function functionPanel(id){
 function methodTabs(calc){
  return `<div class="methodTabs">${btn('chooseMethod 1',ic('grid',16)+' بالحاسبة',calc?'current':'')}${btn('chooseMethod 0',ic('book',16)+' على الورق',calc?'':'current')}</div>`
 }
-function functionStep(id,i){
- const group=chooseFunction[id],n=group.length,last=i===n-1,[title,prose,eq]=group[i],formula=bookNo(id)<13
- const screen=i>=n-2
- const art=id==='1-14'&&i===0?studyArt(id,1,false):id==='1-11'&&i<2?studyArt(id,i===0?2:4,false):''
- const view=screen?pairScreen(id):art
- return `${methodTabs(true)}<div class="walkBar"><strong>${formula?'وضع الجدول · TABLE':'جدول عمودين · STAT'}</strong>${ratio(i+1,n)}</div>
+function functionStep(id,i,part=0){
+ const group=chooseFunction[id],n=group.length,last=i===n-1,[title,prose,eq]=group[i]
+ const ranges=i===n-3,screen=i>=n-2,alternate=part===1
+ const art=id==='1-11'&&i<2?studyArt(id,i===0?2:4,false):''
+ const view=ranges?tableTrial(id,part):screen?pairScreen(id,alternate?otherTable[id][1]:null):art
+ const desc=alternate&&i===n-2?(id==='1-11'?'اقرأ الصف الأوسط. ١ هو المدخل، والناتج سالب ٧٫٥. نحسب البسط أولًا ثم نقسمه كله على ٢.':'عند سالب ١٢ نجمع ٤ فيبقى سالب ٨. العدد الذي نضربه في نفسه ثم في نفسه مرّة أخرى لنعطي سالب ٨ هو سالب ٢.'):prose
+ const math=ranges?'':alternate&&i===n-2?otherTable[id][3]:eq
+ return `${methodTabs(true)}<div class="walkBar"><strong>وضع الجدول · TABLE</strong>${ratio(i+1,n)}</div>
  <div class="walkRail">${group.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
  <div class="board" aria-live="polite"><div class="openTitle">${title}</div>
- <div class="boardLine">${mfmt(prose)}</div>${eq?`<div class="mathPlane">${mfmt(eq)}</div>`:''}${view}
+ <div class="boardLine">${mfmt(desc)}</div>${math?`<div class="mathPlane">${mfmt(math)}</div>`:''}${view}
+ ${i===n-2?`<div class="inKeys"><strong>هذه أزرار الجدول بالترتيب</strong>${keyLine(id,part)}</div>`:''}
  ${last?`<div class="rbFinal">${ic('check',17)}${mfmt(Q(id)[4][0])}</div>`:''}</div>
- <div class="walkControls">${btn('walkPrev',ic('back',15)+' السابق','textbtn')}${btn('repeatMove',ic('retry',15),'round','إعادة الحركة')}${btn('walkNext',last?'من البداية':'الخطوة التالية '+ic('arrow',15),'btn')}</div>
- <div class="walkCalc">${fnAction(id)}<span>${formula?'اتبع الزر المضيء واقرأ عمود F(X) في النهاية.':'نسجّل الأزواج في عمودين ونقارن الصفوف.'}</span></div>`
+ <div class="walkControls">${btn('walkPrev',ic('back',15)+' السابق','textbtn')}${btn('repeatMove',ic('retry',15),'round','إعادة الحركة')}${btn('walkNext','الخطوة التالية '+ic('arrow',15),'btn')}</div>
+ <div class="walkCalc">${fnAction(id,part)}<span>اتبع الزر المضيء واقرأ عمود F(X) في النهاية.</span></div>`
 }
 function switchMethod(el,calc){
  const box=el.closest('.walkBox'),parent=box.parentNode,id=box.dataset.id
@@ -3928,7 +4051,8 @@ function stepFn(box,kind){
  const id=box.dataset.id,i=+box.dataset.stage,n=chooseFunction[id].length,old=motionTokens(box.querySelector('.board'),false)
  const j=kind==='walkNext'?(i+1)%n:kind==='walkPrev'?Math.max(0,i-1):i
  box.dataset.stage=j
- box.innerHTML=functionStep(id,j)
+ box.innerHTML=functionStep(id,j,+box.dataset.part||0)
+ flowSync(box,j===n-1)
  fitMath()
  const board=box.querySelector('.board')
  if(!state.still&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -3980,9 +4104,11 @@ function stageHtml(id,i){
  ${compare?`<div class="prevEq">${mfmt(prev)}</div><div class="rbDown" aria-hidden="true">↓</div>`:''}
  ${eq?`<div class="mathPlane">${mfmt(eq)}</div>`:''}
  ${studyArt(id,i,last)}
- ${last?`<div class="rbFinal"><span>${ic('check',16)} الجواب</span><div>${mfmt(Q(id)[4][0])}</div></div>`:''}`
+ ${inlineGuide(id,i)}
+ ${last?`<div class="rbFinal"><span>${ic('check',16)} الجواب</span><div>${mfmt(Q(id)[4][0])}</div></div>${contrast(id)}`:''}`
 }
 function walkChange(el,kind){
+ if(kind==='walkNext'&&el.dataset.flow)return proceed(el)
  const method=el.closest('.fnPanel')
  if(method)return stepFn(method,kind)
  const box=el.closest('.walkBox'),id=box.dataset.id,n=mathSteps[id].length,old=+box.dataset.stage
@@ -3996,7 +4122,8 @@ function walkChange(el,kind){
  box.querySelectorAll('.walkRail i').forEach((v,j)=>v.classList.toggle('on',j<=i))
  board.innerHTML=stageHtml(id,i)
  box.querySelector('.walkTools').innerHTML=walkTools(id,i)
- next.innerHTML=i===n-1?ic('retry',15)+' من البداية':'الخطوة التالية '+ic('arrow',16)
+ next.innerHTML='الخطوة التالية '+ic('arrow',16)
+ flowSync(box,i===n-1)
  fitMath()
  let reduced=state.still||matchMedia('(prefers-reduced-motion: reduce)').matches
  if(!reduced){
@@ -4082,7 +4209,7 @@ function studyArt(id,i,last){
    return `<svg viewBox="0 0 ${fit}" dir="ltr" class="redArt tracedGraph" role="img" aria-label="تتبّع الخطوة على رسم السؤال الأصلي"><image width="${fit.split(' ')[0]}" height="${fit.split(' ')[1]}" href="${mathMedia[id]}" preserveAspectRatio="none"/>${layer[i]}</svg>`
  }
 
- if(id==='1-13')return `<div class="pairs" dir="ltr">${[5,7,9,11].map((v,j)=>`<span style="--j:${j}">${v} → ${v+2}</span>`).join('')}</div>`
+ if(id==='1-13')return i>0&&!last?casePanel(i):pairScreen(id)
  if(id==='1-14')return svg(`<path d="M35 65h270M170 5v120" opacity=".38"/><ellipse cx="170" cy="65" rx="110" ry="48" stroke="${a}" stroke-width="2"/>${i?`<path class="rbStroke" d="M170 124V6" stroke="#d36f26" stroke-width="2.6"/>${point(170,17,b)}${point(170,113,b)}${txt(194,68,'0')}${txt(191,19,'2',a)}${txt(191,123,'−2',a)}`:''}`,'خط رأسي يقطع المنحنى في نقطتين')
  if(id==='1-21')return svg(`<path d="M28 112H312M170 7V119" opacity=".45"/><path d="M70 112A100 100 0 0 1 270 112" stroke="${a}" stroke-width="2.2"/><path class="rbStroke" d="${i===0?'M70 112H270':i===1?'M170 112V12':'M70 112H270M170 112V12'}" stroke="#ce6826" stroke-width="4"/>${point(70,112)}${point(270,112)}${txt(70,130,'−8')}${txt(270,130,'8')}${txt(154,19,'8')}${txt(159,129,'0')}`,'إسقاط نصف الدائرة على المحور المطلوب')
  if(id==='1-15'&&i===1)return `<div class="flowRule" dir="ltr"><b>x → 5</b><span>5²</span><span>−3 × 5</span></div>`
@@ -4222,19 +4349,28 @@ function showMPage(n){
  const box=overlay('صفحة '+ar(n)+' من الكتاب',`<div class="pageNav">${n>a?btn('mPage '+(n-1),'السابق','textbtn'):'<span></span>'}${btn('mZoom','تكبير وتصغير','textbtn')}${n<b?btn('mPage '+(n+1),'التالي','textbtn'):'<span></span>'}</div><div class="bookView"><img data-click="mZoom" src="${mathMedia[n]}" alt="صفحة ${n}"></div>`,'bookLayer')
 }
 function calcHelp(){
- overlay('طريقة استخدام الحاسبة',`<div class="calcNotes"><a href="https://support.casio.com/storage/en/manual/pdf/EN/004/fx-570_991ES_PLUS_EN.pdf" target="_blank" rel="noopener">دليل كاسيو للآلة</a><br><bdi dir="ltr">Casio fx-991ES PLUS · 2nd edition</bdi><p>في الأسئلة الحسابية اضغط «جرّب على الحاسبة». اتبع الزر المضيء بنفسك أو شغّل العرض. زر «النتيجة» ينفّذ الخطوات ويشرح لك وش تختار. في الحاسبة الحقيقية ابدأ بالحساب العادي. عند الخروج من STAT تُمسح بياناته، فاحفظ ما تحتاجه أولًا.</p>${stripKeys(['mode','1'])}<p>للكسور والجذور بشكل الكتاب اختر العرض الطبيعي ثم مخرجات الرياضيات إذا طلبتها الشاشة.</p>${stripKeys(['shift','mode','1','1'])}<p>للدرجات اختر ٣ وللراديان اختر ٤ بدلها. تأكد من ظهور D أو R أعلى الشاشة.</p>${stripKeys(['shift','mode','3'])}<p>لإدخال المتغيّر المكتوب بالأحمر فوق القوس الأيمن اضغط</p>${stripKeys(['alpha',')'])}<p>استخدم زر (−) لإشارة العدد السالب، وزر الطرح للفرق بين عددين. السهم الأيمن يخرجك من الأس أو الجذر. زر S⇔D يبدّل بين الكسر والتقريب العشري.</p><p>لحل معادلة تربيعية اضغط MODE ثم ٥ ثم ٣. للتكعيبية اختر ٤ بعد ٥. للجداول اضغط MODE ثم ٧. الآلة تعطي نقاطًا ترسمها على الورق. مع الإثباتات والأسئلة التي تشترط الحل اليدوي، اكتفِ بالتحقق بعد الحل.</p>${btn('keyDemo 1-24','جرّب مثالًا تربيعيًا','btn')}</div>`,'introCalc')
+ overlay('طريقة استخدام الحاسبة',`<div class="calcNotes"><a href="https://support.casio.com/storage/en/manual/pdf/EN/004/fx-570_991ES_PLUS_EN.pdf" target="_blank" rel="noopener">دليل كاسيو للآلة</a><br><bdi dir="ltr">Casio fx-991ES PLUS · 2nd edition</bdi><p>في الأسئلة الحسابية اضغط «جرّب على الحاسبة». اتبع الزر المضيء بنفسك أو شغّل العرض. زر «النتيجة» ينفّذ الخطوات ويشرح لك وش تختار. في الحاسبة الحقيقية ابدأ بالحساب العادي. في سؤال جدول جاهز أو رسم، قارن المدخلات والنتائج مباشرة.</p>${stripKeys(['mode','1'])}<p>للكسور والجذور بشكل الكتاب اختر العرض الطبيعي ثم مخرجات الرياضيات إذا طلبتها الشاشة.</p>${stripKeys(['shift','mode','1','1'])}<p>للدرجات اختر ٣ وللراديان اختر ٤ بدلها. تأكد من ظهور D أو R أعلى الشاشة.</p>${stripKeys(['shift','mode','3'])}<p>لإدخال المتغيّر المكتوب بالأحمر فوق القوس الأيمن اضغط</p>${stripKeys(['alpha',')'])}<p>استخدم زر (−) لإشارة العدد السالب، وزر الطرح للفرق بين عددين. السهم الأيمن يخرجك من الأس أو الجذر. زر S⇔D يبدّل بين الكسر والتقريب العشري.</p><p>لحل معادلة تربيعية اضغط MODE ثم ٥ ثم ٣. للتكعيبية اختر ٤ بعد ٥. للجداول اضغط MODE ثم ٧. الآلة تعطي نقاطًا ترسمها على الورق. مع الإثباتات والأسئلة التي تشترط الحل اليدوي، اكتفِ بالتحقق بعد الحل.</p>${btn('keyDemo 1-24','جرّب مثالًا تربيعيًا','btn')}</div>`,'introCalc')
 }
 const labelsM={up:'▲',down:'▼',left:'◀',calc:'CALC',alpha:'ALPHA',mode:'MODE',shift:'SHIFT',neg:'(−)',sqrt:'√',sq:'x²',pow:'xⁿ',right:'▶',exp:'×10ˣ',sd:'S⇔D'}
 function stripKeys(keys){return `<div dir="ltr" class="keyStrip">${keys.map((k,i)=>`<kbd data-i="${i}">${labelsM[k]||k}</kbd>`).join('')}</div>`}
 function keyDemo(id,part=0){
- const first={'1-36':'المتوسط','1-61':'الدقائق الزائدة','2-21':'العدد الدقيق','2-52':'الأساس ٤','2-53':'زمن ١٥ ألفًا','2-56':'زمن الضعف','2-57':'الزمن','2-58':'الطاقة','2-60':'شدّة ١٠٠','2-61':'الزمن','3-33':'جيب الضعف','3-34':'جيب الضعف','3-35':'جيب الضعف','3-36':'القطر','3-42':'الجيب'}
+ if(!demoKeys[id]&&!mathKeys[id])return
+ const origin=dialog.open?dialog:app
+ const advance=origin.querySelector('.walkBox [data-click=walkNext], .beginLesson [data-click="openStep 1"]')
+
+ const first={'1-11':'الجدول الأول','1-12':'الجدول الأول','1-16':'الدالة الأصلية','1-36':'المتوسط','1-61':'الدقائق الزائدة','2-21':'العدد الدقيق','2-52':'الأساس ٤','2-53':'زمن ١٥ ألفًا','2-56':'زمن الضعف','2-57':'الزمن','2-58':'الطاقة','2-60':'شدّة ١٠٠','2-61':'الزمن','3-33':'جيب الضعف','3-34':'جيب الضعف','3-35':'جيب الضعف','3-36':'القطر','3-42':'الجيب'}
  const sample=demoKeys[id]
  const parts=[[(sample||mathKeys[id])[0],(sample||mathKeys[id])[1],sample?'ابدأ بموجب ١':first[id]||'الطريقة الأولى'],...extraKeys[id]||[]]
- const options=parts.length<2?'':`<div class="partKeys">${parts.map((p,i)=>btn('keyDemo '+id+' '+i,p[2],i===part?'here':'')).join('')}</div>`
+ const options=['square','both'].includes(id)?solveSelect(id,part,true):parts.length<2?'':`<div class="partKeys">${parts.map((p,i)=>btn('keyDemo '+id+' '+i,p[2],i===part?'here':'')).join('')}</div>`
  const [seq,hint]=parts[part],table=seq[0]==='mode'&&seq[1]==='7',eqn=seq[0]==='mode'&&seq[1]==='5',ang=seq[0]==='shift'&&seq[1]==='mode'
- const setup=seq[0]==='mode'&&seq[1]==='3'?'STAT · A+BX · عمودان':table?'TABLE · اكتب الدالة ثم البداية والنهاية والخطوة':eqn?'EQN · أدخل المعاملات بالترتيب':ang?(seq[2]==='3'?'Deg · درجات':'Rad · راديان'):'COMP · حساب عادي'
- const box=overlay(sample?sample[3]:'خطوات الحاسبة · '+mLabel(id),`<div class="calcGrid"><iframe title="حاسبة علمية · النمط العادي" dir="ltr"></iframe><div class="coach">${options}<div class="kicker">${setup}</div><div class="coachQuestion">${mfmt(sample?sample[2]:id==='1-11'?'y={3x−18:2}':id==='1-12'?'y=∛[4+x]':id==='1-13'?'(5,7)   (7,9)   (9,11)   (11,13)':id==='1-14'?'(0,2)   (0,−2)':Q(id)[2])}</div><p>${hint}</p><div class="keyState" aria-live="polite"></div>${stripKeys(seq)}<div class="keyControls">${btn('autoKeys','تشغيل','btn')}${btn('skipKeys','النتيجة','btn soft')}${btn('prevKey','السابق','btn soft')}${btn('nextKey','التالي','btn soft')}${btn('resetKeys',ic('retry',17),'round','البداية')}</div><div class="keyNote"></div><small>اضغط الزر المضيء أو اختر تشغيل. عند الانتهاء جرّب الآلة بحرّية.</small></div></div>`,'calcLayer')
+ const setup=table?'TABLE · اكتب الدالة ثم البداية والنهاية والخطوة':eqn?'EQN · أدخل المعاملات بالترتيب':ang?(seq[2]==='3'?'Deg · درجات':'Rad · راديان'):'COMP · حساب عادي'
+ const box=overlay(sample?sample[3]:'خطوات الحاسبة · '+mLabel(id),`<div class="calcGrid"><iframe title="حاسبة علمية · النمط العادي" dir="ltr"></iframe><div class="coach">${options}<div class="kicker">${setup}</div><div class="coachQuestion">${mfmt(sample?sample[2]:id==='1-11'?'y={3x−18:2}':id==='1-12'?'y=∛[4+x]':Q(id)[2])}</div><p>${hint}</p><div class="keyState" aria-live="polite"></div>${stripKeys(seq)}<div class="keyControls">${btn('autoKeys','تشغيل','btn')}${btn('skipKeys','النتيجة','btn soft')}${btn('prevKey','السابق','btn soft')}${btn('nextKey','التالي','btn soft')}${btn('resetKeys',ic('retry',17),'round','البداية')}</div><div class="keyNote"></div><small>اضغط الزر المضيء أو اختر تشغيل. عند الانتهاء جرّب الآلة بحرّية.</small></div></div>`,'calcLayer')
  fitMath()
+ const onward=document.createElement('button')
+ onward.className='btn coachNext'
+ onward.hidden=true
+ if(advance)box.querySelector('.coach').append(onward)
+ onward.onclick=()=>{dismissFloat();if(advance?.isConnected)advance.click()}
  let frame=box.querySelector('iframe'),win,index=0,clock,active=false
  let controls=box.querySelector('.keyControls'),bar=box.querySelector('.keyStrip')
  if(sample||unit(id)<3){box.classList.add('guidedCalc');box.querySelector('.keyState').after(box.querySelector('.keyNote'))}
@@ -4242,6 +4378,8 @@ function keyDemo(id,part=0){
  function halt(){clearTimeout(clock);active=false;ui('autoKeys').textContent=index===seq.length?'إعادة':'تشغيل'}
  function refresh(){
   let k=seq[index],prev=seq[index-1]
+  onward.hidden=!!k
+  if(!k&&advance)onward.innerHTML=advance.innerHTML
   ui('skipKeys').hidden=!k;ui('nextKey').disabled=!k;ui('prevKey').disabled=index===0
   win.showNext(k)
   let note=prev==='shift'&&k==='calc'?'اطلب الحل العددي بالوظيفة الصفراء SOLVE.':prev==='shift'&&k==='sqrt'?'اختر الجذر التكعيبي المكتوب بالأصفر.':prev==='shift'&&k==='log'?'أدخل قوة للعدد عشرة.':eqn&&index===2?'اختر نوع المعادلة حسب أعلى أس.':table&&k==='='?'ثبّت القيمة وانتقل إلى الحقل التالي.':k==='right'?'اخرج من الأس أو الجذر بالسهم الأيمن.':k==='neg'?'زر السالب الصغير، في صف الجيب.':k==='pow'?'هذا زر رفع العدد إلى قوة.':k==='alpha'?'لإدخال المتغيّر الأحمر، ثم اضغط القوس الأيمن.':prev==='alpha'?'اضغط القوس لإدخال X.':prev==='shift'&&k==='mode'?'افتح الإعدادات.':prev==='shift'&&['sin','cos','tan'].includes(k)?'اختر الدالة العكسية للحصول على الزاوية.':prev==='shift'&&k==='exp'?'أدخل ثابت باي.':k==='='?'ثبّت الإدخال بالضغط على يساوي.':''

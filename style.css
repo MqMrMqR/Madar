@@ -1136,3 +1136,57 @@ body .opt>div{min-width:0}
 .math .calcLayer .keyControls .round{width:33px;height:33px}
 }
 @media(max-width:380px){.math .calcLayer .keyControls .btn{font-size:12px;padding-inline:5px}.math .calcLayer .keyControls{gap:3px}}
+
+
+.math .completion{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;color:var(--muted);font-size:13px;font-weight:600;margin:0 0 12px}
+.math .completion span,.math .allDone,.math .inKeys strong{display:flex;align-items:center;gap:6px}
+.math .completion a{margin-inline-start:auto;padding:0;min-height:0;font-size:13px}
+.math .completion.isDone,.math .allDone{color:var(--green)}
+.math .lessonRail{flex:1 0 100%;background:var(--border);border-radius:4px;height:4px;overflow:hidden}
+.math .lessonRail i{display:block;height:100%;background:var(--green);border-radius:4px}
+.math .allDone{margin-top:14px;justify-content:center;font-weight:700}
+.math .caseTabs,.math .partKeys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 12px}
+.math .caseTabs button,.math .chooseSeed select{color:inherit;border:1px solid var(--border);border-radius:10px;background:var(--card);padding:6px 10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;max-width:100%;min-height:39px}
+.math .caseTabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.math .chooseSeed{display:flex;align-items:center;font-weight:600;gap:8px}
+.math .chooseSeed select{font-size:17px;width:85px}
+.math .coach .chooseSeed{margin-bottom:10px}
+.math .trial,.math .inKeys,.math .comparison,.math .examples{line-height:1.85;font-size:16px;margin-top:13px;min-width:0;overflow-wrap:break-word}
+.math .trial,.math .inKeys,.math .comparison{border-top:1px solid var(--border);padding-top:12px}
+.math .comparison strong,.math .inKeys strong,.math .examples strong{color:var(--green);display:block;margin-bottom:4px}
+.math .trialRow,.math .rangeLabels{display:flex;gap:6px 13px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 10px}
+.math .trialRow bdi,.math .rangeLabels b{color:var(--green);font-size:18px;font-weight:600}
+.math .rangeLabels{justify-content:center;font-size:14px;gap:3px 14px}
+.math .trialNote{font-size:14px;color:var(--muted)}
+.math .caseAnswer{font-size:16px;font-weight:600;color:var(--green);padding:8px 12px;border-inline-start:3px solid;border-radius:8px;background:#21a88e10;margin-top:8px}
+.math .caseAnswer.conflict{color:var(--goldInk);background:#eba11d14}
+.math .reader .pairDisplay td.observe,.math .pairDisplay td.observe{background:#f3c04145;color:var(--goldInk);font-weight:700;box-shadow:inset 0 0 0 1px #d59c243b}
+.math .typeLine{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px;margin-block:8px 12px;line-height:1.2}
+.math .typeLine kbd{background:var(--card);border:1px solid var(--border);border-bottom-width:3px;border-radius:7px;font:600 15px/1.4 Arial,sans-serif;padding:5px;min-width:30px;text-align:center;color:inherit}
+.math .coachNext{margin-top:8px}
+.math .coachNext[hidden]{display:none}
+.math .walkControls:has([data-flow]) .btn{white-space:normal;max-width:100%;text-align:center}
+.math .walkControls:has([data-flow]){flex-wrap:wrap}
+.math .walkBox,.math .beginLesson{scroll-margin-top:14px}
+@media(max-width:550px){
+ .math .trial,.math .inKeys,.math .comparison,.math .examples,.math .caseAnswer{font-size:15px}
+ .math .caseTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .math .caseTabs button,.math .partKeys button{padding:4px;font-size:13px;min-height:36px;white-space:normal}
+ .math .walkControls:has([data-flow]) .btn{padding-inline:9px;flex:1 1 auto;font-size:14px}
+ .math .walkControls:has([data-flow]){gap:5px}
+ .math .rangeLabels{font-size:12px;gap:4px 8px}
+ .math .rangeLabels b{font-size:14px}
+ .math .typeLine kbd{font-size:14px;min-width:26px;padding:4px}
+ .math .reader article:has(.beginLesson) .completion{margin-bottom:5px}
+}
+
+:root[data-theme=dark] .math .caseTabs button[aria-pressed=true]{color:var(--card)}
+.math .pairDisplay .observe{font-variant-numeric:tabular-nums}
+.math .trial .caseTabs button{font-family:Arial,sans-serif;font-size:15px}
+.math .trial .rangeLabels span{margin-inline:2px}
+.math .reader .walkBox .walkControls button[data-flow]{line-height:1.5}
+@media(max-width:600px){
+ .math .guidedCalc .coach:has(.coachNext:not([hidden])) small{display:none}
+ .math .guidedCalc .coach .coachNext{min-height:39px}
+ .math .guidedCalc .calcGrid:has(.chooseSeed) iframe{height:min(46dvh,490px)}
+}
