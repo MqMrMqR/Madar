@@ -875,3 +875,133 @@ body .opt>div{min-width:0}
  .math .tabs svg,.math .row .btn svg{display:none}
  .math .tKeys kbd{min-width:25px;height:30px}
 }
+
+.math .units{grid-template-columns:repeat(3,minmax(0,1fr))}
+.math .mCall,.walkControls,.walkBar,.bookTail,.walkCalc,.redNums,.bookMove,.wordList summary,.rbFinal,.flowRule,.pairs,.rbScale,.rbScale>div{display:flex;align-items:center;gap:10px}
+.walkBox,.redTeacher,.board,.bookIndex,.walkTools{min-width:0;max-width:100%}
+.walkBox{--accent:var(--green);background:var(--card);border:1px solid var(--border);border-radius:18px;padding:21px clamp(14px,2.5vw,26px) 15px;color:var(--ink);margin-block:15px;font-size:16px;line-height:1.95;scroll-margin-top:16px}
+.walkBar,.walkControls,.bookTail,.bookMove,.definition summary{justify-content:space-between}
+.walkBar{font-size:14px;color:var(--muted)}
+.walkBar strong{color:var(--ink);font-weight:560}
+.walkRail{display:flex;gap:5px;margin:9px 0 17px}
+.walkRail i{height:4px;border-radius:3px;background:var(--border);flex:1}
+.walkRail i.on{background:var(--green)}
+.board{isolation:isolate;position:relative;min-height:145px}
+.boardLine{font-size:17px;font-weight:420;line-height:2.05;padding-bottom:8px}
+.math .walkBox .boardLine>.mRow{overflow-y:clip}
+.math .walkBox .mRow.eq{font-size:20px;line-height:1.8;margin:3px 0;padding:5px 0;background:none;color:var(--ink);font-weight:480;overflow:visible}
+.math .walkBox .prevEq .mRow.eq{font-size:16px;color:var(--muted);padding:0;margin:0}
+.mathPlane{padding:8px 10px;border-radius:12px;background:var(--bg);overflow:visible}
+.rbAtom{display:inline-block;white-space:pre;vertical-align:baseline;border-radius:3px}
+.rbDown{text-align:center;font-family:Arial;font-size:20px;line-height:1.2;color:var(--green);margin:0 0 8px}
+.walkControls{margin:20px 0 12px}
+.walkControls button{font-size:14px;gap:5px}
+.walkControls .btn{min-height:43px;padding:8px 15px}
+.walkControls .round{width:36px;height:36px}
+.walkBox[data-stage="0"] [data-click=walkPrev]{visibility:hidden}
+.walkCalc{margin-top:17px;border-top:1px solid var(--border);padding:14px 0 0;gap:15px}
+.walkCalc .btn{font-size:13px;white-space:nowrap;flex-shrink:0;min-height:41px;padding:8px 12px}
+.walkCalc>span,.rbHint,.scaleCap,.words p{color:var(--muted);font-size:14px;line-height:1.9}
+.math .walkBox .rbHint{margin:9px 0 0;padding-top:12px;border-top:1px solid var(--border)}
+.rbFinal{background:var(--soft);color:var(--green);padding:10px 14px;border-radius:12px;margin:14px 0;flex-wrap:wrap;line-height:1.8}
+.rbFinal>span{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:560}
+.rbFinal>div{flex:auto;min-width:0;text-align:center;max-width:100%}
+.math .rbFinal .mRow.eq{font-size:18px;color:inherit;padding:0}
+.teaching .rbBase{border-top:none;padding:8px 0 16px}
+.teaching .rbBase summary{font-size:16px}
+.teaching .rbBase p{font-size:16px;line-height:2;margin:10px 0}
+.redTeacher .tQuestion{padding:12px 17px 15px;margin:16px 0 14px}
+.redTeacher .tQuestion .mRow.eq{font-size:20px}
+.redTeacher .tPicker{padding:9px 0;gap:12px}
+.redTeacher .tPicker label{color:var(--muted);white-space:nowrap}
+.redTeacher .tPicker select{padding:8px}
+.bookTail,.bookMove{flex-wrap:wrap}
+.bookTail .textbtn,.bookMove a{font-size:14px;padding-inline:0;text-align:start}
+.bookIndex section{padding:17px 0;border-bottom:1px solid var(--border)}
+.bookIndex section h3{font-size:16px;margin:0 0 10px}
+.redNums{flex-wrap:wrap;gap:7px}
+.math a.redNum{display:inline-grid;place-items:center;text-decoration:none;width:40px;min-height:39px;border-radius:11px;font-size:15px;color:var(--green);background:var(--soft)}
+.math a.redNum.notYet{color:var(--red);background:var(--rose)}
+.math a.redNum:hover{outline:1px solid currentColor}
+.rbScale{justify-content:center;gap:13px;font:22px Cambria,serif;margin:18px auto 6px}
+.rbScale>div{justify-content:center;flex:1;border-bottom:2px solid var(--muted);padding:7px;gap:6px;border-radius:8px}
+.rbScale b{color:var(--green);font-weight:600;animation:putDown .95s ease-out}
+.rbScale.cancelled b:first-of-type,.rbScale.cancelled>div:first-child>span:first-child{text-decoration:line-through;text-decoration-color:var(--red)}
+.rbScale.cancelled>div:last-child>b{text-decoration:none}
+.scaleCap{display:block;text-align:center;margin:4px auto;line-height:1.8}
+.flowRule,.pairs{justify-content:center;font:20px/1.5 Cambria,serif;gap:9px;margin:15px 0;flex-wrap:wrap}
+.flowRule b,.flowRule span,.pairs span{padding:3px 10px;background:var(--soft);color:var(--green);border-radius:9px;animation:putDown .7s ease-out}
+.flowRule span{background:var(--bg);color:var(--ink)}
+.pairs span{animation-delay:calc(.12s * var(--j));animation-fill-mode:backwards}
+.signLine{display:grid;gap:4px;text-align:center;color:var(--green);font:18px/1.65 Cambria,serif;margin:8px auto}
+.redArt{width:100%;max-width:365px;margin:10px auto 0;display:block;max-height:228px}
+.rbStroke{stroke-dasharray:480;animation:rbDraw 1.3s ease-out}
+@keyframes rbDraw{from{stroke-dashoffset:480}to{stroke-dashoffset:0}}
+@keyframes putDown{from{opacity:0;transform:translateY(-11px)}to{opacity:1;transform:none}}
+.words{padding:clamp(16px,3vw,30px);margin:20px auto}
+.words .between{flex-wrap:wrap;gap:5px}
+.words h3{font-size:20px}
+.words p{margin:7px 0 13px}
+.redFilter{display:block;width:100%;border:1px solid var(--border);background:var(--bg);color:var(--ink);padding:10px 16px;font:inherit;border-radius:11px;margin-bottom:14px}
+.math .definition{padding:0;border:none;border-top:1px solid var(--border)}
+.math .definition summary{cursor:pointer;display:flex;align-items:center;color:var(--ink);gap:12px;font-size:16px;line-height:1.8;padding-block:13px;font-weight:500}
+.math .definition summary::before{content:'+';font:21px Arial;color:var(--green)}
+.math .definition[open] summary::before{content:'−'}
+.math .definition summary>span{flex:1}
+.definition summary small{font-weight:400;color:var(--muted);white-space:nowrap}
+.math .definition>div{padding-block:0 15px;line-height:2}
+.math .definition[open] summary{color:var(--green)}
+.math .walkTools .definition summary{font-size:14px}
+.termQuiz .defBody{font-size:17px;line-height:2;margin-block:18px}
+.termQuiz .opt{justify-content:center;padding:14px;line-height:1.7;font-size:15px}
+.termAnswer{line-height:1.85}
+.termAnswer button{margin-top:14px}
+.math .walkBox .mPlot{max-width:350px}
+.math .walkBox .mRow:not(.eq){overflow:visible}
+.math .walkBox .mRow .mx{color:inherit}
+.math .rev .walkBox,.math .feedback .walkBox,.math .focusDialog .walkBox{line-height:1.9}
+.math .feedback .walkBox button:not(.btn){color:var(--green)}
+.math .feedback .walkBox .btn:not(.soft){color:white}
+:root[data-theme=dark] .math .feedback .walkBox .btn:not(.soft){color:var(--bg)}
+.math .redVocab .band{margin-bottom:15px}
+.math .redVocab .band .btn{flex-shrink:0}
+@media(max-width:990px){.math .units{grid-template-columns:1fr}.math .unit .art{width:25%;max-width:110px}}
+@media(max-width:670px){
+ .math .walkBox{padding:13px 12px 10px;font-size:15px}
+ .walkBar,.walkControls button,.redTeacher .tPicker label,.bookMove a,.bookTail .textbtn{font-size:13px}
+ .walkControls{gap:4px;margin:14px 0 6px;flex-wrap:wrap}
+ .walkControls .btn{padding:6px 10px}
+ .walkControls .round{width:31px;height:31px}
+ .walkControls .textbtn{padding-inline:0}
+ .boardLine{font-size:16px}
+ .math .walkBox .mRow.eq{font-size:18px}
+ .walkCalc{flex-flow:column-reverse;gap:7px;align-items:stretch;padding-top:10px}
+ .walkCalc>span,.math .walkBox .rbHint,.scaleCap{font-size:13px}
+ .walkCalc .btn{justify-content:center}
+ .rbScale{font-size:17px;gap:4px}
+ .rbScale>div{padding:4px;gap:2px}
+ .math .mCall{flex-wrap:wrap;gap:4px 11px}
+ .math .mCall .textbtn{font-size:12px;padding:5px 0}
+ .math .mCall .textbtn svg{display:none}
+ .math .tCase .tQuestion{padding:8px 12px}
+ .math .redTeacher .tPicker{gap:5px}
+ .math .feedback .walkBox,.math .rev .walkBox{margin-inline:-7px;width:calc(100% + 14px);max-width:none}
+ .math .walkControls svg:not(.round svg){display:none}
+ .flowRule{font-size:16px;gap:4px}.flowRule span,.flowRule b{padding:3px 6px}
+ .words h3{font-size:17px}
+ .math .definition summary{font-size:15px}
+}
+@media(max-width:365px){.math .teachModes a{font-size:11px}.walkControls .btn{font-size:12px;padding:5px 7px}.walkControls .textbtn{font-size:12px}.walkControls .round{width:27px;height:27px}.walkControls{gap:3px}.walkBar{font-size:12px}.math .walkBox{padding:10px 9px}}
+@media(prefers-reduced-motion:reduce){.rbScale b,.rbStroke,.flowRule span,.flowRule b,.pairs span{animation:none}}
+
+.math .originalLayer{padding:0;width:min(96vw,700px);max-width:none;max-height:92dvh;overflow:auto}
+.originalLayer .printView{background:#fff;padding:6px 0}
+.originalLayer .printView svg{display:block;margin:auto;width:100%;max-height:66dvh}
+.originalLayer .pageNav{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 24px;flex-wrap:wrap}
+.originalLayer .pageNav button{font-size:14px}
+@media(max-width:530px){.originalLayer .pageNav{padding:12px}.originalLayer .pageNav button{font-size:13px}.originalLayer .pageNav .btn{padding:8px 12px}}
+.math .feedback .redWhy{color:var(--ink);margin-top:8px}
+.math .feedback .redWhy .mRow.eq{background:var(--card);border-radius:8px}
+.math .walkBox .mRow .mx{overflow:visible}
+.math .walkBox .prevEq .mx,.math .walkBox .mathPlane .mx{white-space:nowrap}
+.math.still .rbScale b,.math.still .rbStroke,.math.still .flowRule span,.math.still .pairs span{animation:none}

@@ -2976,10 +2976,10 @@ function header(page){
 function art(u){if(mat)return `<div class="art">${mArt(u)}</div>`;if(phy&&u===8)return `<div aria-hidden="true" class="art charges">${dipole()}</div>`;return `<div class="art art${u}" style="--pos:${u%3*50}% ${Math.floor(u/3)*50}%" aria-hidden="true"></div>`}
 function home(){
  const resume=state.last&&!state.runs[state.last]?.finished&&state.runs[state.last],start=resume?'quiz/'+state.last:state.read||'lesson/0/0';
- return `<section class="hero">${mat?mathHero():`<div class="space"><div class="orbit"><i></i><i></i></div><div class="dust">${Array.from({length:23},(_,i)=>`<i style="left:${(i*37)%103}%;top:${(i*61)%99}%;animation-delay:-${i*.73}s"></i>`).join('')}</div></div>`}<div class="intro"><div class="eyebrow"><i></i><span>نظام المسارات</span><em></em><span>الفصل الدراسي الأول</span></div><h1>${mat?'الرياضيات <span>٣</span>':phy?'الفيزياء <span><bdi dir="ltr">٣-١</bdi></span>':'الكيمياء <span>٣</span>'}</h1><div class="facts"><span>${ic('stack')}${mat?'٤ فصول':phy?'٩ فصول':'٣ وحدات'}</span><span>${ic('book')}${mat||phy?'٢٢ درسًا':'١٠ دروس'}</span><span>${ic('quiz')}${ar(mat?base.length:all.length)} سؤالًا</span></div><div class="actions">${link(start,(resume?'متابعة الاختبار':state.read?'متابعة المذاكرة':'ابدأ المذاكرة')+ic('arrow'),'btn mint')}${btn('quick',ic('bolt')+'اختبار سريع','btn glass')}</div></div>${btn('motion',ic(state.still?'play':'pause',15),'motion','تشغيل الحركة أو إيقافها')}</section>
+ return `<section class="hero">${mat?mathHero():`<div class="space"><div class="orbit"><i></i><i></i></div><div class="dust">${Array.from({length:23},(_,i)=>`<i style="left:${(i*37)%103}%;top:${(i*61)%99}%;animation-delay:-${i*.73}s"></i>`).join('')}</div></div>`}<div class="intro"><div class="eyebrow"><i></i><span>نظام المسارات</span><em></em><span>الفصل الدراسي الأول</span></div><h1>${mat?'الرياضيات <span>٣</span>':phy?'الفيزياء <span><bdi dir="ltr">٣-١</bdi></span>':'الكيمياء <span>٣</span>'}</h1><div class="facts"><span>${ic('stack')}${mat?'٣ فصول':phy?'٩ فصول':'٣ وحدات'}</span><span>${ic('book')}${mat?'١٨ درسًا':phy?'٢٢ درسًا':'١٠ دروس'}</span><span>${ic('quiz')}${ar(mat?base.length:all.length)} سؤالًا</span></div><div class="actions">${link(start,(resume?'متابعة الاختبار':state.read?'متابعة المذاكرة':'ابدأ المذاكرة')+ic('arrow'),'btn mint')}${btn('quick',ic('bolt')+'اختبار سريع','btn glass')}</div></div>${btn('motion',ic(state.still?'play':'pause',15),'motion','تشغيل الحركة أو إيقافها')}</section>
  <div class="sectionTop"><div class="focusAccess"><h2>${mat||phy?'فصول المنهج':'وحدات المنهج'}</h2>${questionFinder(-1,true)}</div><div class="overall">تقدّم الأسئلة ${bar(done(all),all.length)} <strong>${pct(done(all),all.length)}</strong></div></div>
  <section class="units">${titles.map((t,u)=>{
- let {n,d}=info(u);return `<a class="card unit u${u%3}" href="#${prefix}unit/${u}/0"><div class="cardtop">${art(u)}<div class="kicker"><i></i>${mat||phy?'الفصل':'الوحدة'} ${ordinal[u]}</div><h3>${t}</h3><div class="meta">${lessons[u].length===2?"درسان":ar(lessons[u].length)+" دروس"} <em></em> ${ar(d/2)} ${mat?'سؤالًا':'سؤال تحصيلي'}</div></div><div class="progress"><div><span>تقدّم الوحدة</span><b>${pct(n,d)}</b></div>${bar(n,d)}</div><div class="enter">دخول الوحدة ${ic('arrow',21)}</div></a>`}).join('')}</section>`;
+ let {n,d}=info(u);return `<a class="card unit u${u%3}" href="#${prefix}unit/${u}/0"><div class="cardtop">${art(u)}<div class="kicker"><i></i>${mat||phy?'الفصل':'الوحدة'} ${ordinal[u]}</div><h3>${t}</h3><div class="meta">${lessons[u].length===2?"درسان":ar(lessons[u].length)+" دروس"} <em></em> ${ar(mat?d:d/2)} ${mat?'سؤالًا':'سؤال تحصيلي'}</div></div><div class="progress"><div><span>تقدّم الوحدة</span><b>${pct(n,d)}</b></div>${bar(n,d)}</div><div class="enter">دخول الوحدة ${ic('arrow',21)}</div></a>`}).join('')}</section>`;
 }
 function crumb(u,sub=''){return `<div class="crumb">${link('home',subject)}${ic('left',15)}${sub?link('unit/'+u+'/0',titles[u])+ic('left',15)+sub:titles[u]}</div>`}
 function tabs(u,m){return `<div class="tabs">${modes.map((s,i)=>!s?'':link(`unit/${u}/${i}`,ic(['book','quiz','flip','stack'][i])+s,i==m?'chosen':'')).join('')}</div>`}
@@ -3076,7 +3076,7 @@ function groupSection(g,i){
  <div class="qLinks"><span>شرح السؤال</span>${qs.map(id=>btn('solve '+id,number(id),'qNum '+(state.answers[id]===false?'notYet':state.answers[id]===true?'passed':''),'شرح سؤال '+number(id))).join('')}</div>
  ${btn('tryIdea '+qs[0],ic('quiz',16)+(r&&!r.finished?'تابع التدريب':'تدرّب'),'textbtn tryIdea')}</div></section>`
 }
-function shortLesson(u,l){if(mat)return mLesson(u,l);
+function shortLesson(u,l){
  const list=notesAt(u,l)
  guideLines=lessons[u][l]
  const count=ids(u,l,1).length
@@ -3103,6 +3103,7 @@ document.addEventListener('change',e=>{
  e.target.value=''
 })
 function deepCard(page,u,l,mode){
+ if(mat)return
  if(page!=='lesson'||!lessons[u]?.[l]||!(mat?/^t?\d+$/:/^\d+$/).test(mode))return
  let id=(u+1)+'-'+mode,g=ideaFor(id)
  if(!g||Q(id)[1]!==l)return
@@ -3112,7 +3113,7 @@ function deepCard(page,u,l,mode){
 function runGroup(id){
  let [qs,title]=ideaFor(id)
  close()
- run('practice'+id,qs.map(q=>q+'r'),title,`lesson/${unit(id)}/${Q(id)[1]}/${id.split('-')[1]}`)
+ run('practice'+id,mat?qs:qs.map(q=>q+'r'),title,`lesson/${unit(id)}/${Q(id)[1]}/${id.split('-')[1]}`)
 }
 function questionPath(id){
  return `lesson/${unit(id)}/${Q(id)[1]}/${raw(id).split('-')[1]}`
@@ -3128,6 +3129,7 @@ function rationale(id){if(mat)return mRationale(id);
  return `<p>${fmt(result)}</p>`
 }
 function focusButton(id){
+ if(mat)return link('unit/'+unit(id)+'/2',ic('book',16)+' المفردات','textbtn toIdea')
  return btn('seeIdea '+id,ic('book',16)+' ملخّص الفكرة','textbtn toIdea')
 }
 function seeIdea(id){
@@ -3139,6 +3141,7 @@ function answerDisplay(id){
  return phy&&raw(id)==='9-696'?option(id,0):fmt(Q(id)[4][0])
 }
 function solution(id,fromSearch=false){
+ if(mat)return redSolution(id,fromSearch)
  let [page,l,q,v,opts]=Q(id),u=unit(id),route=questionPath(id),list=ids(u,l,mat?0:1),i=list.indexOf(raw(id)),altMode=alt(id)
  let related=ideaFor(id),isR=phy&&raw(id)==='1-387',current=location.hash.slice(1+prefix.length)
  const step=j=>j>=0&&j<list.length?btn(`solve ${list[j]+(altMode?'r':'')} ${+fromSearch}`,j>i?'التالي '+ic('arrow',16):ic('back',16)+' السابق','textbtn'):'<span></span>'
@@ -3191,7 +3194,7 @@ document.addEventListener('submit',e=>{
 function lesson(u,l,mode=''){
  const expanded=!mat&&mode==='full';
  state.read=`lesson/${u}/${l}`+(expanded?'/full':mat&&u<3&&/^s\d+$/.test(mode)?'/'+mode:'');save();const list=lessons[u],lines=list[l],title=ltitle(u,l);
- return `<div class="narrow u${u%3}">${crumb(u,mat&&u<3?'شرح الدرس':expanded?'الشرح المفصّل':'ملخّص الأسئلة')}<div class="reader">${mat?tSwitch(u,l):''}<div class="side"><h4>${titles[u]}</h4>${list.map((v,i)=>link(`lesson/${u}/${i}`,`${state.seen[u+'-'+i]?ic('check',16):ar(i+1)} ${ltitle(u,i)}`,i==l?'selected':'')).join('')}${link('unit/'+u+'/1',ic('quiz',18)+' أسئلة الوحدة')}</div><article class="card"><div class="kicker">الدرس ${ar(l+1)} <em></em> ${expanded?'الكتاب ص '+ar(lines[0].split('|')[1]):titles[u]}</div><h2>${title}</h2>${lessonModes(u,l,expanded)}${expanded?studyTools(lines)+note(lines):mat&&u<3?tutorLesson(u,l,mode):shortLesson(u,l)}<div class="end"><h3>جرّب اللي تعلّمته</h3><div class="actions">${mat?[1,3].map(m=>ids(u,l,m).length?launch(u,l,m,modes[m],m===1?'btn':'btn soft'):'').join(''):launch(u,l,1,'أسئلة التحصيلي')}${mat?'':launch(u,l,2,'بصيغة أخرى','btn soft')}</div>${btn(`read ${u} ${l}`,ic('check')+'أتممت الدرس &nbsp; '+(l+1<list.length?' • الدرس التالي':' • العودة للوحدة'),'finish')}</div></article></div></div>`;
+ return `<div class="narrow u${u%3}">${crumb(u,mat&&u<3?'شرح الدرس':expanded?'الشرح المفصّل':'ملخّص الأسئلة')}<div class="reader">${mat?tSwitch(u,l):''}<div class="side"><h4>${titles[u]}</h4>${list.map((v,i)=>link(`lesson/${u}/${i}`,`${state.seen[u+'-'+i]?ic('check',16):ar(i+1)} ${ltitle(u,i)}`,i==l?'selected':'')).join('')}${link('unit/'+u+'/1',ic('quiz',18)+' أسئلة الوحدة')}</div><article class="card"><div class="kicker">الدرس ${ar(l+1)} <em></em> ${expanded?'الكتاب ص '+ar(lines[0].split('|')[1]):titles[u]}</div><h2>${title}</h2>${lessonModes(u,l,expanded)}${expanded?studyTools(lines)+note(lines):mat&&u<3?tutorLesson(u,l,mode):shortLesson(u,l)}<div class="end"><h3>جرّب اللي تعلّمته</h3><div class="actions">${mat?[1].map(m=>ids(u,l,m).length?launch(u,l,m,modes[m],m===1?'btn':'btn soft'):'').join(''):launch(u,l,1,'أسئلة التحصيلي')}${mat?'':launch(u,l,2,'بصيغة أخرى','btn soft')}</div>${btn(`read ${u} ${l}`,ic('check')+'أتممت الدرس &nbsp; '+(l+1<list.length?' • الدرس التالي':' • العودة للوحدة'),'finish')}</div></article></div></div>`;
 }
 
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -3210,10 +3213,11 @@ function answer(k,i){
  requestAnimationFrame(()=>{let feedback=$('.feedback');if(feedback&&feedback.getBoundingClientRect().bottom>innerHeight-75)feedback.scrollIntoView({block:feedback.offsetHeight>innerHeight-80?'start':'center',behavior:state.still||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
 }
 function fav(id){return btn('fav '+id,ic('save'),'round fav '+(state.saved[id]?'filled':''),state.saved[id]?'إزالة من المحفوظات':'حفظ السؤال')}
-const number=id=>mat?mLabel(id):ar(raw(id).split('-')[1]);
+const number=id=>mat?ar(bookNo(id)):ar(raw(id).split('-')[1]);
 const chemFlags=['1-19','1-109','1-120','1-136','1-138','2-71','2-72','2-78','2-90','2-91','2-99','2-108'];
 
-function explainChoice(id,o){if(mat)return `<div class="wrongM">اخترت ${fmt(Q(id)[4][o])}</div>`;if(phy)return targeted(id,o);
+function explainChoice(id,o){if(mat)return redMistake(id,o);
+if(phy)return targeted(id,o);
  const k=raw(id),q=Q(k),choice=q[4][o];
  const extra={
  '1-1':['المركب ينتج من اتحاد كيميائي بنسب ثابتة.','العنصر مادة نقية من نوع واحد من الذرات.','الجزيء مجموعة ذرات مترابطة.'],
@@ -3256,7 +3260,7 @@ function quiz(k){
  state.last=k;save();
  let {list,i,orders,picks}=r,id=list[i],u=unit(id),[p,l,q,v,opts,why]=Q(id),a=picks[id],has=a!==undefined,total=list.length,n=Object.keys(picks).length,isLast=i===total-1;
  return `<div class="test u${u%3}"><div class="between testTop">${link(r.origin,ic('back',17)+' '+r.name)}${btn('map '+k,ic('grid',18)+' خريطة الأسئلة','textbtn')}</div>
- <div class="card paper"><div class="between"><div class="kicker">سؤال ${ratio(i+1,total)} <em></em> ${mat?(alt(id)?modes[3]:modes[1]):alt(id)?modes[2]:modes[1]}</div>${fav(id)}</div>
+ <div class="card paper"><div class="between"><div class="kicker">سؤال ${ratio(i+1,total)} <em></em> ${mat?(isVocab(id)?'اختبر مفرداتك':modes[1]):alt(id)?modes[2]:modes[1]}</div>${fav(id)}</div>
  ${bar(n,total)}<div class="meta"><span>${ltitle(u,l)}</span><em></em><span>${mat?mInfo(id):'المذكرة ص '+ar(p)+'، س '+number(id)}</span></div>
  <h3>${fmt(alt(id)?v:q)}</h3>${diagram(id)}${mat&&!has?mBefore(id):""}
  <div class="options">${orders[i].map((o,j)=>`<button data-click="pick ${k} ${o}" class="opt ${has?(o===0?'right':o===a?'bad':'dim'):''}" ${has?'disabled':''}><span>${has&&(o===0||o===a)?ic(o===0?'check':'cross',19):'أبجد'[j]}</span><div>${option(id,o)}</div></button>`).join('')}</div>
@@ -3275,21 +3279,28 @@ function results(k){
 function reviewRows(list,picks){
  return `<div class="card review">${list.map(id=>{
  let [p,l,q,v,opts,x]=Q(id),a=picks?.[id],u=unit(id);
- return `<div class="rev"><div class="between"><div class="meta">${titles[u]} &nbsp; · &nbsp; س ${number(id)} &nbsp; · &nbsp; ${mat?(alt(id)?modes[3]:modes[1]):alt(id)?modes[2]:modes[1]}</div>${fav(id)}</div><details><summary>${fmt(alt(id)?v:q)}</summary>${diagram(id)}${a?`<p class="red">اخترت ${fmt(opts[a])}</p>`:''}<h4>الصحيح &nbsp; ${fmt(opts[0])}</h4><div class="exactWhy">${rationale(id)}</div>${linkedLaws(id)}${focusButton(id)}</details></div>`}).join('')}</div>`
+ return `<div class="rev"><div class="between"><div class="meta">${titles[u]} &nbsp; · &nbsp; س ${number(id)} &nbsp; · &nbsp; ${mat?(isVocab(id)?'اختبر مفرداتك':modes[1]):alt(id)?modes[2]:modes[1]}</div>${fav(id)}</div><details><summary>${fmt(alt(id)?v:q)}</summary>${diagram(id)}${a?`<p class="red">اخترت ${fmt(opts[a])}</p>`:''}<h4>الصحيح &nbsp; ${fmt(opts[0])}</h4><div class="exactWhy">${rationale(id)}</div>${linkedLaws(id)}${focusButton(id)}</details></div>`}).join('')}</div>`
 }
 function review(k){
  let err=k==='mistakes',list=err?wrong():saved();
  return `<div class="test"><div class="between blockTitle"><h2>${err?'مراجعة الأخطاء':'المحفوظات'} &nbsp; ${ar(list.length)}</h2>${list.length?btn(`review ${k}`,'اختبر نفسك '+ic('arrow')):''}</div>${list.length?reviewRows(list):`<div class="card empty">${ic(err?'check':'save',36)}<h3>${err?'ما عندك أخطاء للمراجعة':'ما حفظت أي سؤال بعد'}</h3><p>${err?'أي سؤال تخطئ فيه بيظهر هنا حتى تحلّه صح.':'اضغط على علامة الحفظ داخل الاختبار عشان ترجع للسؤال هنا.'}</p>${link('home','تصفّح الوحدات','btn')}</div>`}</div>`
 }
 function stats(){
- return `<div class="test"><div class="blockTitle"><h2>تقدّمي</h2><p>${memory?'التخزين الدائم غير متاح.':'تُحفظ آخر إجابة لكل صياغة في هذا المتصفح على جهازك.'}</p></div><div class="stats">${[['دروس مكتملة',ratio(Object.keys(state.seen).length,lessons.flat().length)],['أسئلة مجابة',ratio(done(all),all.length)],['إجابات صحيحة',ar(good(all))],['تحتاج مراجعة',ar(wrong().length)]].map(([t,v])=>`<div class="card"><h3>${v}</h3>${t}</div>`).join('')}</div>${titles.map((t,u)=>{
- const {less}=info(u);return `<div class="card stat u${u%3}"><div class="between"><h3>${t}</h3>${link(`unit/${u}/0`,ratio(less,lessons[u].length)+' دروس '+ic('left',17),'textbtn')}</div>${(mat?[1,3]:[1,2]).map(m=>{let list=ids(u,-1,m);return `<div class="between">${modes[m]}<span>${ratio(done(list),list.length)}</span></div>${bar(done(list),list.length)}`}).join('')}</div>`}).join('')}</div>`
+ return `<div class="test"><div class="blockTitle"><h2>تقدّمي</h2><p>${memory?'التخزين الدائم غير متاح.':'تُحفظ آخر إجابة لكل سؤال في هذا المتصفح على جهازك.'}</p></div><div class="stats">${[['دروس مكتملة',ratio(Object.keys(state.seen).length,lessons.flat().length)],['أسئلة مجابة',ratio(done(all),all.length)],['إجابات صحيحة',ar(good(all))],['تحتاج مراجعة',ar(wrong().length)]].map(([t,v])=>`<div class="card"><h3>${v}</h3>${t}</div>`).join('')}</div>${titles.map((t,u)=>{
+ const {less}=info(u);return `<div class="card stat u${u%3}"><div class="between"><h3>${t}</h3>${link(`unit/${u}/0`,ratio(less,lessons[u].length)+' دروس '+ic('left',17),'textbtn')}</div>${(mat?[1]:[1,2]).map(m=>{let list=ids(u,-1,m);return `<div class="between">${modes[m]}<span>${ratio(done(list),list.length)}</span></div>${bar(done(list),list.length)}`}).join('')}</div>`}).join('')}</div>`
 }
 function sources(){if(mat)return mSource();if(phy)return physicsSources();modal('المصادر وملاحظات الحل',`<p>كتاب الكيمياء ٣، نظام المسارات، طبعة ١٤٤٨ هـ. الوحدات الثلاث الأولى من ص ١٢ إلى ص ١٣١. أرقام الشرح تحيل إلى صفحات الكتاب المطبوعة.</p><p>الأسئلة من تجميعات وتدريبات أ. هند صلوي، النسختين المحلولة وغير المحلولة. حُرّرت الصياغة ووُضّحت المعطيات والخيارات الملتبسة مع الاحتفاظ بأرقام المذكرة. ترتيب الخيارات متغيّر.</p><p>المخاليط ١٤٢ سؤالًا لأن الترقيم يتجاوز ٤٥ و١٣٥. الأحماض ١٣٩ سؤالًا، والأكسدة ٥٨. لكل سؤال تدريب ثانٍ. هذه تمارين للمراجعة ولا تضمن ورودها في الاختبار.</p><h4>من أبرز التصحيحات</h4><p>المخاليط ١٣٦ و١٣٨ • تنخفض نقطة التجمد، وكلوريد الكالسيوم يعطي أكبر انخفاض بين الخيارات المتساوية في التركيز بالتقريب المثالي.</p><p>الأحماض ٧١ و٧٢ • الإضاءة الأقوى ترجّح تأينًا أكبر عند ضبط الظروف، والحمض القوي قاعدته المرافقة ضعيفة جدًا.</p><p>الأحماض ٩٠ و٩١ و٩٩ • الرقم ١٫٦ حمضي و١٣ قاعدي. الرقم الهيدروكسيدي صفر يقابله تركيز مولاري واحد. نفترض حرارة ٢٥ °C في مسائل الماء ما لم يذكر غير ذلك.</p>`)}
 function render(scroll=true){
  setSubject();let [page='home',x,y,mode='']=location.hash.slice(1+prefix.length).split('/');page=page||'home';
  let u=+x,l=+y;
- if(mat&&page==='unit'&&l===2)l=1;
+ if(mat&&page==='unit'&&l===3)l=1;
+ if(mat&&page==='quiz'&&x?.startsWith('practice')){
+   const id=x.slice(8)
+   if(Object.hasOwn(mathBank,id)){
+     page='lesson';u=unit(id);l=Q(id)[1];mode=id.split('-')[1]
+     history.replaceState(null,'','#'+prefix+questionPath(id))
+   }
+ }
  header(['saved','stats','mistakes'].includes(page)?page:'home');
  document.body.classList.toggle('still',!!state.still);
  let html=page==='unit'&&lessons[u]&&modes[l]?hub(u,l):page==='lesson'&&lessons[u]?.[l]?lesson(u,l,mode):page==='quiz'&&Object.hasOwn(state.runs,x)?quiz(x):page==='stats'?stats():['saved','mistakes'].includes(page)?review(page):home();
@@ -3301,7 +3312,10 @@ document.addEventListener('click',e=>{
  let b=e.target.closest('[data-click]');if(!b){if(e.target===dialog)close();return}
  let [action,k,z,w]=b.dataset.click.split(' '),u=+k,l=+z,m=+w,r=state.runs[k];
  switch(action){
- case 'tCheck':tutorChoice(b,u===1);break;
+ case 'walkNext':case 'walkPrev':case 'repeatMove':walkChange(b,action);break;
+ case 'redOriginal':redOriginal(k);break;
+ case 'termDrill':termDrill(u,l||0);break;
+ case 'matchTerm':matchTerm(b,u);break;
  case 'theme':state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;b.innerHTML=ic(state.theme==='dark'?'sun':'moon');save();break;
  case 'motion':state.still=!state.still;document.body.classList.toggle('still',state.still);b.innerHTML=ic(state.still?'play':'pause',15);save();break;
  case 'close':close();break;
@@ -3321,11 +3335,11 @@ document.addEventListener('click',e=>{
  case 'unfloat':dismissFloat();break;
  case 'calcHelp':calcHelp();break;
  case 'keyDemo':keyDemo(k,l||0);break;
- case 'mPages':showMPage([74,127,164,204][u]);break;
+ case 'mPages':showMPage([74,127,164][u]);break;
  case 'mPage':showMPage(u);break;
  case 'mZoom':floatLayer.querySelector('.bookView').classList.toggle('big');break;
  case 'sources':sources();break;
- case 'quick':modal('اختبار سريع',`<p>١٠ أسئلة عشوائية ${mat?'من دليل المراجعة الأحمر':'من الصيغتين'}، مع تصحيح فوري.</p>${state.runs.quick&&!state.runs.quick.finished?btn('resume','أكمل الاختبار السريع السابق','btn'):''}<div class="quick">${mat?btn('random -2','الفصول الثلاثة الأولى'+ic('arrow'),'btn quickThree'):''}${[mat||phy?'جميع الفصول':'جميع الوحدات',...titles].map((t,j)=>btn('random '+(j-1),t+ic('arrow'),'btn soft')).join('')}</div>`);break;
+ case 'quick':modal('اختبار سريع',`<p>١٠ أسئلة عشوائية ${mat?'من دليل المراجعة الأحمر':'من الصيغتين'}، مع تصحيح فوري.</p>${state.runs.quick&&!state.runs.quick.finished?btn('resume','أكمل الاختبار السريع السابق','btn'):''}<div class="quick">${[mat||phy?'جميع الفصول':'جميع الوحدات',...titles].map((t,j)=>btn('random '+(j-1),t+ic('arrow'),'btn soft')).join('')}</div>`);break;
  case 'random':close();run('quick',shuffle((mat?base:all).filter(id=>mat&&u===-2?unit(id)<3:u<0||unit(id)===u)).filter((id,i,a)=>a.findIndex(x=>raw(x)===raw(id))===i).slice(0,10),'اختبار سريع','home',true);break;
  case 'resume':close();go('quiz/quick');break;
  case 'start':run(`u${u}l${l}m${m}`,ids(u,l,m),l<0?titles[u]:ltitle(u,l),`unit/${u}/${m}`);break;
@@ -3350,9 +3364,14 @@ let mat,phy,bank,lessons,base,all,state,key,titles,ordinal,modes,prefix,subject,
 const cached={}
 
 function keepReviewOnly(st){
- const valid=k=>typeof k==='string'&&Object.hasOwn(mathBank,raw(k))
+ const valid=k=>typeof k==='string'&&Object.hasOwn(mathBank,k)
+ for(let key of Object.keys(st.seen||{}))if(key.startsWith('3-'))delete st.seen[key]
+ if(st.read?.startsWith('lesson/3/'))delete st.read
+ for(let group of [st.answers,st.saved])for(const k of Object.keys(group||{}))if(!valid(k))delete group[k]
+
  for(const [key,r] of Object.entries(st.runs||{})){
    if(!Array.isArray(r.list)||!r.list.length){delete st.runs[key];continue}
+   if(key.startsWith('practice')){delete st.runs[key];continue}
    if(r.list.every(valid))continue
    const ids=r.list.filter(valid)
    if(!ids.length){delete st.runs[key];continue}
@@ -3386,15 +3405,15 @@ function setSubject(){
  key=phy?'madar-physics-v1':'madar-chem-v1'
  if(mat){
   bank=mathBank;lessons=mathLessons;prefix='math/';subject='الرياضيات ٣';flags=[]
-  titles=['تحليل الدوال','الدوال الأسية واللوغاريتمية','المتطابقات والمعادلات المثلثية','القطوع المخروطية']
-  ordinal=['الأول','الثاني','الثالث','الرابع']
-  key='madar-math-v1';modes=['الدروس','دليل المراجعة',null,'بصيغة أخرى']
+  titles=['تحليل الدوال','الدوال الأسية واللوغاريتمية','المتطابقات والمعادلات المثلثية']
+  ordinal=['الأول','الثاني','الثالث']
+  key='madar-math-v1';modes=['الدروس','دليل المراجعة','المفردات']
   base=Object.keys(bank);all=base.concat(base.map(id=>id+'r'))
  }
  const theme=state?.theme,still=state?.still
  state=cached[key]||{seen:{},answers:{},saved:{},runs:{},theme:'light'}
  try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{memory=true}
- if(mat)keepReviewOnly(state)
+ if(mat){all=base.slice();keepReviewOnly(state)}
  cached[key]=state
  if(theme){state.theme=theme;state.still=still;save()}
 }
@@ -3601,7 +3620,7 @@ function mexpr(s){
    else if((v==='√'||v==='∛')&&s[i]==='['){i++;t+=`<span class="mr"><span>${v}</span><span>${scan(']')}</span></span>`}
    else if(v==='^'||v==='_'){
     let a
-    if(s[i]==='('){i++;a=scan(')')}else{a=s.slice(i).match(/^(?:[0-9]+|.)/)[0];i+=a.length}
+    if(s[i]==='('){i++;a=scan(')')}else{a=s.slice(i).match(/^(?:[0-9]+(?:[.][0-9]+)?|.)/)[0];i+=a.length}
     let tag=v==='^'?'sup':'sub';t+=`<${tag}>${a}</${tag}>`
    }else if(v==='('&&s.indexOf(')',i)>=0){t+='('+scan(')')+')'}
    else t+=safeText(v)
@@ -3639,15 +3658,12 @@ function fitMath(){
 window.addEventListener('resize',()=>requestAnimationFrame(fitMath))
 document.addEventListener('toggle',()=>requestAnimationFrame(fitMath),true)
 document.fonts.ready.then(()=>requestAnimationFrame(fitMath))
-function isTest(id){return id[2]==='t'}
-function mLabel(id){return 'دليل'+' '+ar(raw(id).slice(2).replace('t',''))}
-function mIds(u,l,m){return base.filter(id=>unit(id)===u&&(l<0||Q(id)[1]===l)&&(m!==1&&m!==2||isTest(id)===(m===2))).map(id=>id+(m===3?'r':''))}
-function mInfo(id){return 'دليل المراجعة'+' · ص '+ar(Q(id)[0])+' · س '+ar(raw(id).slice(2).replace('t',''))}
+
 function mArt(n,large=false){
- let lines='',col=['#eb965c','#3092ae','#896eee','#41bf9d'][n],t=large?'#ffca86':col
+ let lines='',col=['#eb965c','#3092ae','#896eee'][n],t=large?'#ffca86':col
  for(let j=-4;j<=4;j++)lines+=`<path opacity=".22" d="M${j*10} -44v88 M-48 ${j*10}h96"/>`
- let p=[`M-45 -34C-25 78 23 -78 45 34`,`M-46 31C-10 30 14 26 30 -42`,`M-50 1Q-26 -63 0 0T50 0`,`M-41 0a41 24 0 1 0 82 0a41 24 0 1 0 -82 0`][n]
- return `<svg class="mArt" viewBox="-55 -50 110 100" aria-hidden="true" fill="none" stroke="${t}" stroke-width=".55">${lines}<path d="M-50 0H50M0 -45V45" stroke-width=".9"/><g transform="${n===3?'rotate(-27)':''}"><path class="traced" d="${p}" stroke-width="2.6" stroke-linecap="round"/><circle fill="${t}" r="3"><animateMotion dur="6s" repeatCount="indefinite" path="${p}"/></circle></g></svg>`
+ let p=[`M-45 -34C-25 78 23 -78 45 34`,`M-46 31C-10 30 14 26 30 -42`,`M-50 1Q-26 -63 0 0T50 0`][n]
+ return `<svg class="mArt" viewBox="-55 -50 110 100" aria-hidden="true" fill="none" stroke="${t}" stroke-width=".55">${lines}<path d="M-50 0H50M0 -45V45" stroke-width=".9"/><g><path class="traced" d="${p}" stroke-width="2.6" stroke-linecap="round"/><circle fill="${t}" r="3"><animateMotion dur="6s" repeatCount="indefinite" path="${p}"/></circle></g></svg>`
 }
 function mathHero(){
  return `<div class="space mathScene" aria-hidden="true"><svg viewBox="0 0 550 320"><defs><linearGradient id="mesh" x2="1" y2=".2"><stop stop-color="#ffd698"/><stop offset=".5" stop-color="#f89665"/><stop offset="1" stop-color="#78efd8"/></linearGradient></defs><g fill="none" stroke="url(#mesh)" transform="translate(265 155) rotate(-13)">${rep(47,i=>`<ellipse class="mesh" style="--j:${i}" cx="${(i-23)*6.7}" cy="0" rx="${45+20*Math.cos(i*.133)}" ry="${47+55*(1+Math.cos(i*.137))/2}" transform="rotate(${i*3.9} ${(i-23)*6.7} 0)" opacity="${.55+.27*Math.sin(i*.16)}" stroke-width="1.2"/>`)}</g></svg></div>`
@@ -3658,109 +3674,284 @@ function mathHub(u,m){
  if(!list.length)return ''
  return `<div class="row"><div class="index">${!m&&seen?ic('check'):ar(l+1)}</div><div><h4>${ltitle(u,l)}</h4><p>${m?ratio(done(list),list.length)+' مجاب':ar(list.length)+' مع الحل'}</p></div>${m?launch(u,l,m,'تدرّب '+ic('left',16),'btn soft'):link(`lesson/${u}/${l}`,(u<3?'شرح الدرس ':'الملخّص ')+ic('left',16),'btn soft')}</div>`
  }).join('')
- return `<div class="narrow u${u%3}">${crumb(u)}<section class="unitTitle card">${art(u)}<div class="kicker">الفصل ${ordinal[u]}</div><h2>${titles[u]}</h2><div class="meta">${ar(ids(u,-1,1).length)} سؤالًا من دليل المراجعة الأحمر</div></section>${tabs(u,m)}
- ${m?`<div class="band"><div><h3>${modes[m]} · ${ar(ids(u,-1,m).length)} سؤالًا</h3><p>${['','يشمل المفردات وتمارين الدليل والتطبيقات بترتيب الكتاب.','','تدرّب على الفكرة نفسها بصياغة ثانية من الدليل.'][m]}</p></div>${launch(u,-1,m,'ابدأ '+ic('arrow'))}</div>`:`<div class="mCall">${btn('calcHelp',ic('grid')+' دليل الحاسبة','textbtn')}${btn('mPages '+u,ic('book')+' صفحات الدليل','textbtn')}</div>`}
- <div class="between unitLookup"><h3 class="listTitle">${m?'تدريب حسب الدرس':u<3?'شرح الدروس':'ملخّصات الأسئلة'}</h3>${questionFinder(u,true)}</div><section class="card rows">${rows}</section></div>`
-}
-function mGroup(g,i){
- const [qs,title,body]=g,sample=qs.find(q=>mathKeys[q]),r=state.runs['practice'+qs[0]]
- return `<section class="idea" id="idea-${qs[0]}" tabindex="-1"><h3><span>${ar(i+1)}</span><span>${title}</span></h3><div class="ideaText">${mfmt(body)}</div>
- <div class="mLinks">${[false].map(a=>{let set=qs;return set.length?`<div class="qLinks"><span>دليل المراجعة</span>${set.map(id=>btn('solve '+id,ar(id.slice(2).replace('t','')),'qNum '+(state.answers[id]===false?'notYet':state.answers[id]?'passed':''),mInfo(id))).join('')}</div>`:''}).join('')}</div>
- <div class="ideaFooter">${tutorDest[qs[0]]!=null?tutorLink(qs[0],true):sample?btn('solve '+sample,ic('grid',16)+' مثال بالآلة · '+mLabel(sample),'textbtn'):''}${btn('tryIdea '+qs[0],ic('quiz',16)+(r&&!r.finished?'تابع التدريب':'تدرّب'),'textbtn tryIdea')}</div></section>`
+ return `<div class="narrow u${u%3}">${crumb(u)}<section class="unitTitle card">${art(u)}<div class="kicker">الفصل ${ordinal[u]}</div><h2>${titles[u]}</h2><div class="meta">${ar(ids(u,-1,1).length)} سؤالًا من دليل المراجعة الأحمر</div></section>${tabs(u,m)}${m===2?glossary(u):`
+ ${m?`<div class="band"><div><h3>${modes[m]} · ${ar(ids(u,-1,m).length)} سؤالًا</h3><p>${'يشمل «اختبر مفرداتك» وتمارين الدليل والتطبيقات بترتيب الكتاب.'}</p></div>${launch(u,-1,m,'ابدأ '+ic('arrow'))}</div>`:`<div class="mCall">${link('unit/'+u+'/2',ic('flip',15)+' اختبر مفرداتك','textbtn')}${btn('calcHelp',ic('grid')+' دليل الحاسبة','textbtn')}${btn('mPages '+u,ic('book')+' صفحات الدليل','textbtn')}</div>`}
+ <div class="between unitLookup"><h3 class="listTitle">${m?'تدريب حسب الدرس':u<3?'شرح الدروس':'ملخّصات الأسئلة'}</h3>${questionFinder(u,true)}</div><section class="card rows">${rows}</section>`}</div>`
 }
 
-function teachAt(u,l){return mathTutor['M'+(u+1)+'-'+l]}
-function tutorPath(u,l,i=0){return `lesson/${u}/${l}`+(i?'/s'+(i+1):'')}
-function tutorLink(id,short=false){
- let k=raw(id),n=tutorDest[k]
- if(n==null)return ''
- let u=unit(k),l=Q(k)[1],url=tutorPath(u,l,n)
- if(location.hash==='#'+prefix+url)return ''
- return link(url,ic('book',16)+(short?' شرح الفكرة بمثال':' ارجع للشرح · '+teachAt(u,l).items[n].title),'textbtn tutorLink')
+function bookNo(id){return Number(id.split('-')[1])}
+function isVocab(id){return bookNo(id)<=[10,7,9][unit(id)]}
+function mLabel(id){return 'س '+ar(bookNo(id))}
+function mIds(u,l,m){return base.filter(k=>unit(k)===u&&(l<0||Q(k)[1]===l)&&(m!==2||isVocab(k)))}
+function mInfo(id){return (isVocab(id)?'اختبر مفرداتك':'دليل المراجعة')+' · ص '+ar(Q(id)[0])+' · '+mLabel(id)}
+function mDiagram(id){return mathMedia[id]?`<img class="mDiagram" src="${mathMedia[id]}" alt="شكل السؤال ${mLabel(id)} من الدليل">`:''}
+function mBefore(id){return `<div class="mBefore">${bookButton(id)}</div>`}
+function bookButton(id){return btn('redOriginal '+id,ic('book',15)+' نصّ الكتاب','textbtn bookButton')}
+function tSwitch(u,l){
+ return `<div class="tSwitch">${ic('book',17)}<select aria-label="دروس الفصل" id="tMobile">${lessons[u].map((_,j)=>`<option value="lesson/${u}/${j}" ${j===l?'selected':''}>${ar(j+1)}. ${ltitle(u,j)}</option>`).join('')}</select>${link('unit/'+u+'/2','المفردات')}</div>`
 }
-function tutorChoice(el,correct){
- const wrap=el.closest('.tCheck'),reply=wrap.querySelector('.tReply')
- wrap.querySelectorAll('button').forEach(b=>{
-   b.setAttribute('aria-pressed',b===el?'true':'false')
-   b.classList.toggle('tRight',b.dataset.click==='tCheck 1')
-   b.classList.toggle('tWrong',b===el&&!correct)
- })
- reply.hidden=false
- reply.querySelector('strong').textContent=correct?'صحيح، هذا السبب':'راجع الخطوة ثم جرّب مرة ثانية'
- requestAnimationFrame(fitMath)
+document.addEventListener('change',e=>{if(['tMobile','tExamples'].includes(e.target.id))location.hash=prefix+e.target.value})
+function bookItems(u,l){
+ const list=ids(u,l,1)
+ return list.filter(id=>!isVocab(id)).concat(list.filter(isVocab))
 }
-function tQuiz(q,u,l){
- let [ask,yes,no,why]=q
- let opts=[btn('tCheck 1',mfmt(yes),'tOpt'),btn('tCheck 0',mfmt(no),'tOpt')]
- if((u+l)%3!==1)opts.reverse()
- return `<div class="tCheck"><span class="tSmall">${ic('bolt',16)} جرّب بنفسك</span><div>${mfmt(ask)}</div><div class="tOptions">${opts.join('')}</div><div aria-live="polite" class="tReply" hidden><strong></strong>${mfmt(why)}</div></div>`
+document.addEventListener('toggle',e=>{
+ if(mat&&e.target.matches?.('details[open]'))fitMath()
+},true)
+function glossLine(u,i,open=false){
+ const [page,name,def]=mathGloss[u][i]
+ return `<details class="definition" ${open?'open':''}><summary><span>${name}</span><small>ص ${ar(page)}</small></summary><div>${mfmt(def)}</div></details>`
 }
-function triTutorial(field){
- const [a,b,c]=field?['110','75','?']:['4','3','5']
- return `<svg class="tArt" viewBox="0 0 340 174" role="img" aria-label="زاوية أسفل اليسار، الضلع الأفقي مجاور، والعمودي مقابل، والمائل وتر">
- ${field?'<path d="M68 140V18H246" fill="none" stroke="currentColor" stroke-dasharray="4 5" opacity=".5"/>':''}
- <path fill="var(--soft)" d="M68 140H246V18Z"/><path d="M68 140H246V18Z" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linejoin="round"/>
- <path d="M231 140v-15h15 M107 140A39 39 0 0 0 100 118" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
- <g text-anchor="middle" font-size="13" fill="currentColor"><text x="159" y="162">المجاور ${a}</text><text x="286" y="83">المقابل ${b}</text><text x="140" y="64" transform="rotate(-34 140 64)">الوتر ${c}</text><text x="119" y="130" font-family="Cambria Math,serif" font-style="italic" font-size="19" fill="var(--green)">θ</text></g></svg>`
+function termFor(id){return [[3,11,13,14,12,23,28,43,48,47],[2,9,13,6,14,5,10],[9,3,2,10,8,11,4,9,5]][unit(id)][bookNo(id)-1]-1}
+function glossary(u){
+ const terms=mathGloss[u],list=ids(u,-1,2)
+ return `<section class="redVocab">
+ <div class="band"><div><h3>اختبر مفرداتك</h3><p>${ar(list.length)} أسئلة من الدليل الأحمر · ص ${ar(Q(list[0])[0])}</p></div>${launch(u,-1,2,'ابدأ الاختبار '+ic('arrow',16))}</div>
+ <div class="redNums">${list.map(bookLink).join('')}</div>
+ <section class="card words"><div class="between"><h3>مفردات الفصل · ${ar(terms.length)}</h3>${btn('termDrill '+u,ic('flip',16)+' طابق التعريف','textbtn')}</div><p>افتح المصطلح لقراءة معناه. رقم الصفحة يشير إلى موضعه في الكتاب.</p>
+ <input class="redFilter" type="search" aria-label="ابحث في المفردات" placeholder="ابحث عن مصطلح">
+ <div class="wordList">${terms.map((t,i)=>glossLine(u,i)).join('')}</div><p class="noDef" hidden>ما لقينا المصطلح. جرّب كلمة أقصر.</p></section></section>`
 }
-function tCircle(cos=false){
- return `<svg class="tArt" viewBox="0 0 340 175" role="img" aria-label="${cos?'موقع أفقي واحد للزاويتين ٦٠ و٣٠٠':'ارتفاع واحد للزاويتين ٣٠ و١٥٠'}"><circle cx="170" cy="87" r="74" fill="var(--soft)" stroke="var(--green)" stroke-width="1.6"/>
- <path d="M52 87h236M170 5v164" fill="none" opacity=".45" stroke="currentColor"/>
- <g transform="rotate(${cos?90:0} 170 87)"><path d="M106 50L170 87L234 50" stroke="var(--green)" fill="none" stroke-width="2.3"/><path d="M106 50H234" stroke="var(--accent)" stroke-dasharray="4 3" fill="none" stroke-width="2"/>
- <circle fill="var(--accent)" cx="106" cy="50" r="4"/><circle fill="var(--accent)" cx="234" cy="50" r="4"/></g>
- <g text-anchor="middle" font-size="15" fill="currentColor" direction="ltr" font-family="Cambria Math,serif"><text x="${cos?234:82}" y="${cos?24:48}">${cos?'60°':'150°'}</text><text x="${cos?236:258}" y="${cos?157:48}">${cos?'300°':'30°'}</text><text x="287" y="102">x</text><text x="184" y="15">y</text></g></svg>`
+document.addEventListener('input',e=>{
+ if(!e.target.matches('.redFilter'))return
+ let q=normalize(e.target.value),n=0
+ for(const row of document.querySelectorAll('.wordList details')){
+  row.hidden=!normalize(row.querySelector('summary').textContent).includes(q)
+  if(!row.hidden)n++
+ }
+ document.querySelector('.noDef').hidden=n>0
+})
+function termDrill(u,i=0){
+ let terms=mathGloss[u],order=shuffle(terms.map((_,j)=>j).filter(j=>i!==j)).slice(0,3)
+ order=shuffle([i,...order])
+ modal('طابق التعريف بالمصطلح',`<div class="termQuiz" data-u="${u}" data-i="${i}"><div class="kicker">بطاقة ${ratio(i+1,terms.length)} · ص ${ar(terms[i][0])}</div><div class="defBody">${mfmt(terms[i][2])}</div><div class="options">${order.map(j=>btn('matchTerm '+j,terms[j][1],'opt')).join('')}</div><div class="termAnswer" aria-live="polite"></div></div>`)
 }
-function tKeyBreakdown(id){
- const [groups]=keyWhy[id],seq=mathKeys[id][0]
- let n=0
- return groups.map(([count,note])=>{
-  const buttons=seq.slice(n,n+count);n+=count
-  return `<div><span dir="ltr">${buttons.map(k=>`<kbd>${labelsM[k]||k}</kbd>`).join('')}</span><span>${note}</span></div>`
- }).join('')
+function matchTerm(el,j){
+ const box=el.closest('.termQuiz'),u=+box.dataset.u,i=+box.dataset.i,terms=mathGloss[u]
+ for(let b of box.querySelectorAll('.opt')){
+  b.disabled=true
+  if(b.dataset.click==='matchTerm '+i)b.classList.add('right')
+  else if(b===el)b.classList.add('bad')
+ }
+ box.querySelector('.termAnswer').innerHTML=`<p>${j===i?'صحيح':'الإجابة الصحيحة هي'} · <b>${terms[i][1]}</b></p>${j!==i?`<p>أما ${terms[j][1]} فمعناه</p>${mfmt(terms[j][2])}`:''}${i+1<terms.length?btn('termDrill '+u+' '+(i+1),'التعريف التالي '+ic('arrow',16)):btn('close','تمّت المراجعة')}`
+ fitMath()
 }
-function tCalc(item){
- const {id,action}=item
- if(!keyWhy[id])return ''
- return `<section class="tCalc"><div class="tCalcTitle"><div><span class="tSmall">${ic('grid',16)} على الحاسبة</span><h4>${action}</h4></div>
- ${btn('keyDemo '+id,ic('play',16)+' جرّب على الآلة','btn')}</div>
- <div class="tKeys" dir="ltr">${mathKeys[id][0].map(k=>`<kbd>${labelsM[k]||k}</kbd>`).join('')}</div>
- <p class="tCaption">ابدأ من اليسار. اتبع الزر المضيء في المحاكي، أو راجع السبب هنا.</p>
- <details ${id==='1-15'?'open':''}><summary>ليش نضغط هذي الأزرار؟</summary><div class="tReasons">${tKeyBreakdown(id)}</div></details>
- ${extraKeys[id]?`<div class="tMore">${extraKeys[id].map(([a,b,t],j)=>btn('keyDemo '+id+' '+(j+1),ic('play',14)+t,'textbtn')).join('')}</div>`:''}
- </section>`
+function bookLink(id){
+ return link(questionPath(id),`${ar(bookNo(id))}`,'qNum redNum '+(state.answers[id]===false?'notYet':state.answers[id]?'passed':''))
+}
+function bookIndex(u,l){
+ return `<div class="bookIndex">${notesAt(u,l).map(([list,t])=>`<section><h3>${t}</h3><div class="redNums">${list.map(bookLink).join('')}</div></section>`).join('')}</div>`
+}
+function teacherQuestion(id){
+ const [page,l,q]=Q(id)
+ let full=proofGoals[id]?'//المطلوب إثباته//'+(id==='3-46'?'sin 2N':id==='3-48'?'1+cos 2θ':q.split('//').at(-1))+'='+proofGoals[id]:''
+ return `<div class="tQuestion"><div class="tSource"><span>${mInfo(id)}</span>${bookButton(id)}</div>${mfmt(q+full)}${mDiagram(id)}</div>`
 }
 function tutorLesson(u,l,mode){
- const data=teachAt(u,l)
- if(!data)return mLesson(u,l)
- const {intro,quiz,items}=data
- const index=mode==='index'||/^t?\d+$/.test(mode)
- const at=/^s\d+$/.test(mode)&&items[+mode.slice(1)-1]?+mode.slice(1)-1:0
- const item=items[at],id=item.id,s=Q(id),g=ideaFor(id),to=i=>tutorPath(u,l,i)
- const modes=`<div class="lessonModes teachModes">${link(to(0),ic('book',17)+' الشرح والأمثلة',index?'':'current')}${link(to(0)+'/index',ic('stack',17)+' فهرس الأسئلة',index?'current':'')}</div>`
- const old=`<div ${index?'':'hidden'} class="tOld">${mLesson(u,l)}</div>`
- if(index)return modes+old
- const introArt=(u===2&&l===0?triTutorial(false):u===2&&l===4?tCircle():'')
- const introHtml=`<div class="tIntro"><h3>${intro[1]}</h3><p>${mfmt(intro[2])}</p>${introArt}<p>${mfmt(intro[3])}</p><p>${mfmt(intro[4])}</p></div>${tQuiz(quiz,u,l)}`
- const begin=at?`<details class="tReview"><summary>راجع الفكرة الأساسية</summary>${introHtml}</details>`:introHtml
- const options=items.map((v,i)=>`<option value="${to(i)}" ${i===at?'selected':''}>${ar(i+1)}. ${v.title}</option>`).join('')
- const picker=items.length>1?`<div class="tPicker"><span>المثال ${ratio(at+1,items.length)}</span><select aria-label="اختر مثالًا من الدرس" id="tExamples">${options}</select></div>`:`<div class="tPicker">مثال من أسئلة الكتاب</div>`
- const question=`<div class="tQuestion"><div class="tSource"><span>${mInfo(id)}</span>${btn('mPage '+s[0],ic('book',16)+' صفحة الكتاب','textbtn')}</div><div>${mfmt(s[2])}</div>${mDiagram(id)}${id==='3-15'?triTutorial(true):''}</div>`
- const steps=item.steps.map((t,j)=>`<div class="tStep"><b>${ar(j+1)}</b><div>${mfmt(t)}</div></div>`).join('')
- const plot=mPlot(id)
- const more=at+1<items.length
- const bottom=`<nav class="tNext">${at?link(to(at-1),ic('back',16)+' السابق','textbtn'):'<span></span>'}${more?link(to(at+1),`<div><small>المثال التالي</small><span>${items[at+1].title}</span></div>`+ic('arrow',17),'btn soft'):link(to(0)+'/index','كل أسئلة الدرس '+ic('arrow',16),'btn soft')}</nav>`
- return modes+`<section class="teaching">${begin}${picker}
- <div class="tCase" data-question="${id}"><h3>${item.title}</h3>${question}
- <p class="tHint">${mfmt(item.brief)}</p>
- <div class="tSteps">${steps}</div>
- ${plot?`<details class="tPlot" ${['1-38','2-8','2-26'].includes(id)?'open':''}><summary>شاهد الرسم بعد الحل</summary>${plot}</details>`:''}
- ${id==='3-37'?tCircle(true):''}
- ${tCalc(item)}
- <p class="tTip">${mfmt(item.tip)}</p>
- <div class="tPractice">${btn('solve '+id,ic('book',16)+' جواب السؤال كاملًا','textbtn')}${btn('tryIdea '+g[0][0],ic('quiz',16)+' تدرّب على الفكرة','textbtn')}</div>
- </div>${bottom}</section>`+old
+ const list=bookItems(u,l),lessonKey='M'+(u+1)+'-'+l
+ let current=mode==='index'?'index':/^\d+$/.test(mode)?(u+1)+'-'+mode:legacyExamples[lessonKey]?.[+mode.slice(1)-1]
+ const id=list.includes(current)?current:list[0],at=list.indexOf(id),route=`lesson/${u}/${l}`
+ const nav=`<div class="lessonModes teachModes">${link(route,ic('book',17)+' الشرح',mode==='index'?'':'current')}${link(route+'/index',ic('stack',17)+' فهرس الأسئلة',mode==='index'?'current':'')}${link('unit/'+u+'/2',ic('flip',17)+' المفردات')}</div>`
+ if(mode==='index')return nav+`<p class="rbHint">اضغط رقم السؤال لعرض حلّه خطوة بخطوة.</p>`+bookIndex(u,l)
+ const intro=mathBasics[lessonKey]
+ state.read=questionPath(id);save()
+ const jump=n=>link(questionPath(list[n]),(n<at?'السؤال السابق':'السؤال التالي')+' · '+mLabel(list[n]),'textbtn')
+ const menu=list.map((k,i)=>`<option value="${questionPath(k)}" ${i===at?'selected':''}>${mLabel(k)} · ${isVocab(k)?'اختبر مفرداتك':ideaFor(k)[1]}</option>`).join('')
+ return nav+`<section class="teaching redTeacher">
+ <details class="rbBase" ${mode?'':'open'}><summary>الفكرة الأساسية</summary>${intro.slice(1).map(t=>`<p>${mfmt(t)}</p>`).join('')}</details>
+ <div class="tPicker"><label for="tExamples">اختر سؤالًا</label><select id="tExamples">${menu}</select></div>
+ <div class="tCase" data-question="${id}">${teacherQuestion(id)}${walkPanel(id)}</div>
+ <div class="between bookMove">${at?jump(at-1):link(route+'/index',ic('stack',15)+' الفهرس','textbtn')}${at<list.length-1?jump(at+1):link('unit/'+u+'/2','راجع المفردات','textbtn')}</div></section>`
 }
-document.addEventListener('change',e=>{if(e.target.id==='tExamples')location.hash=prefix+e.target.value})
+function mRationale(id){return walkPanel(id)+'<div class="bookTail">'+bookButton(id)+'</div>'}
+function redMistake(id,o){
+ const special={
+  '1-11':'وجود حرفين لا يعني وجود ناتجين. العدد ٢ مضروب في y ولا يحدّد عدد قيمها. اسأل نفسك هل بعد عزل y بقي أكثر من اختيار لنفس المدخل؟',
+  '1-12':'للعدد الحقيقي جذر تكعيبي حقيقي واحد. الإشارتان الموجبة والسالبة تظهران عند حل معادلة فيها مربّع يساوي عددًا موجبًا.',
+  '1-13':'الذي نراقب تكراره هو المدخل. اقرأ السهم الخارج من كل مدخل وتأكّد أنه لا يتفرّع إلى ناتجين.',
+  '1-14':'إذا قطع الخط الرأسي المنحنى مرتين فلهاتين النقطتين المدخل نفسه وارتفاعان مختلفان.',
+  '1-15':'العدد بين القوسين مدخل للدالة. ضعه مكان كل x، ثم احسب المربّع والضرب قبل الجمع والطرح.'
+ }
+ const correction=special[id]||(isVocab(id)?mathGloss[unit(id)][termFor(id)][2]:null)
+ return '<div class="wrongM">اخترت '+fmt(Q(id)[4][o])+'</div>'+(correction?'<div class="redWhy">'+mfmt(correction)+'</div>':'')
+}
+function redSolution(id,fromSearch=false){
+ const u=unit(id),l=Q(id)[1],list=bookItems(u,l),at=list.indexOf(id)
+ const move=n=>n<0||n>=list.length?'<span></span>':btn('solve '+list[n]+' '+(+fromSearch),(n<at?'السابق':'التالي')+' · '+mLabel(list[n]),'textbtn')
+ modal('حلّ '+mLabel(id),`<div class="focusDialog u${u} teaching"><div class="kicker">${ltitle(u,l)}</div>${teacherQuestion(id)}${walkPanel(id)}<div class="solutionPager">${move(at-1)}${link(questionPath(id),'فتح الدرس','textbtn')}${move(at+1)}</div>${fromSearch?questionFinder(u,true):''}</div>`)
+}
+function walkPanel(id){
+ const n=mathSteps[id].length
+ return `<section class="walkBox" data-id="${id}" data-stage="0">
+ <div class="walkBar"><strong>الحل خطوة خطوة</strong><span class="walkCount">${ratio(1,n)}</span></div>
+ <div class="walkRail" aria-hidden="true">${mathSteps[id].map((_,j)=>`<i class="${j?'':'on'}"></i>`).join('')}</div>
+ <div class="board" aria-live="polite">${stageHtml(id,0)}</div>
+ <div class="walkControls">${btn('walkPrev',ic('back',15)+' السابق','textbtn')}${btn('repeatMove',ic('retry',17),'round','إعادة الحركة')}${btn('walkNext','الخطوة التالية '+ic('arrow',16),'btn')}</div>
+ <div class="walkTools">${walkTools(id,0)}</div></section>`
+}
+function walkTools(id,i){
+ const last=i===mathSteps[id].length-1,guide=mathKeys[id]
+ if(isVocab(id))return glossLine(unit(id),termFor(id),last)
+ if(!guide)return id==='1-11'&&i===0?'<p class="rbHint">لم يعطِ السؤال قيمة محدّدة للمدخل. نتركه حرفًا، لأن تجربة عدد واحد بالآلة لا تكفي لإثبات أن العلاقة دالة.</p>':''
+ const verify=id.startsWith('3-')&&bookNo(id)>=24&&bookNo(id)<=29
+ return `<div class="walkCalc">${btn('keyDemo '+id,ic('play',15)+(verify?' تحقّق بعد الحل اليدوي':' جرّب على الحاسبة'),'btn soft')}<span>${verify?'الكتاب يشترط الحل دون آلة. استخدمها بعد كتابة القيمة الدقيقة.':last?guide[1]:'اضغط لمتابعة الأزرار وفهم سبب كل ضغطة.'}</span></div>`
+}
+function stageHtml(id,i){
+ const row=mathSteps[id],last=i===row.length-1,[sentence,eq]=row[i],prev=row[i-1]?.[1]?.split('//').at(-1)
+ const compare=eq&&prev&&prev!==eq&&(!last||id==='1-11')&&/[=≤≥<>]/.test(prev)&&!/[؟،]/.test(prev)
+ return `<div class="boardLine">${mfmt(sentence)}</div>
+ ${compare?`<div class="prevEq">${mfmt(prev)}</div><div class="rbDown" aria-hidden="true">↓</div>`:''}
+ ${eq?`<div class="mathPlane">${mfmt(eq)}</div>`:''}
+ ${studyArt(id,i,last)}
+ ${last?`<div class="rbFinal"><span>${ic('check',16)} الجواب</span><div>${mfmt(Q(id)[4][0])}</div></div>`:''}`
+}
+function walkChange(el,kind){
+ const box=el.closest('.walkBox'),id=box.dataset.id,n=mathSteps[id].length,old=+box.dataset.stage
+ const i=kind==='repeatMove'?old:kind==='walkPrev'?Math.max(0,old-1):old===n-1?0:old+1
+ const board=box.querySelector('.board'),next=box.querySelector('[data-click=walkNext]')
+ const from=motionTokens(board,false)
+ const prior=board.querySelector('.mathPlane')
+ if(prior)prior.getAnimations({subtree:true}).forEach(a=>a.cancel())
+ box.dataset.stage=i
+ box.querySelector('.walkCount').innerHTML=ratio(i+1,n)
+ box.querySelectorAll('.walkRail i').forEach((v,j)=>v.classList.toggle('on',j<=i))
+ board.innerHTML=stageHtml(id,i)
+ box.querySelector('.walkTools').innerHTML=walkTools(id,i)
+ next.innerHTML=i===n-1?ic('retry',15)+' من البداية':'الخطوة التالية '+ic('arrow',16)
+ fitMath()
+ let reduced=state.still||matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(!reduced){
+   board.querySelector('.boardLine').animate([{opacity:.22,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:290})
+   if(board.querySelector('.prevEq')&&(kind!=='walkPrev'||!from.length))from.splice(0,from.length,...motionTokens(board,true,'.prevEq'))
+   moveTerms(board,from,i,id)
+ }
+ const rect=box.getBoundingClientRect(),end=box.querySelector('.walkControls').getBoundingClientRect()
+ if(rect.top<0||end.bottom>innerHeight-15)box.scrollIntoView({block:'start',behavior:'instant'})
+}
+function motionTokens(root,split,which='.mathPlane'){
+ let target=root.querySelector(which)
+ if(!target)return []
+ if(split||!target.querySelector('.rbAtom')){
+  const tw=document.createTreeWalker(target,NodeFilter.SHOW_TEXT)
+  let list=[],node
+  while(node=tw.nextNode())if(!node.parentElement.closest('.rbAtom'))list.push(node)
+  for(let t of list){
+   const parts=t.data.match(/\d+(?:\.\d+)?[a-zA-Zθπ]?|[a-zA-Z]+|\s+|./gu)||[]
+   const f=document.createDocumentFragment()
+   for(let token of parts){
+    if(!token.trim()){f.append(token);continue}
+    const el=document.createElement('span');el.className='rbAtom';el.textContent=token;f.append(el)
+   }
+   t.replaceWith(f)
+  }
+ }
+ if(split)fitMath()
+ const ref=root.getBoundingClientRect()
+ return [...target.querySelectorAll('.rbAtom')].map(el=>{
+  const b=el.getBoundingClientRect()
+  return {el,key:el.textContent,x:b.left-ref.left,y:b.top-ref.top,w:b.width}
+ })
+}
+function moveTerms(board,source,i,id){
+ let dest=motionTokens(board,true)
+ const easing='cubic-bezier(.21,.76,.24,1)'
+ const targets=dest.filter(t=>/[\da-zA-Zθπ]/.test(t.key))
+ for(let t of targets){
+  const a=source.filter(r=>!r.used&&r.key===t.key).sort((a,b)=>Math.abs(a.x-t.x)-Math.abs(b.x-t.x))[0]
+  if(a)a.used=true
+  if(!a||a.x<t.x-board.clientWidth||a.y>board.clientHeight+10){
+   t.el.animate([{color:'var(--green)',background:'var(--soft)',opacity:.16,transform:'translateY(6px)'},{opacity:1,offset:.45},{background:'var(--soft)',color:'var(--green)',offset:.68},{background:'transparent',color:'var(--ink)',transform:'none'}],{duration:1150,easing})
+   continue
+  }
+  let dx=a.x-t.x,dy=a.y-t.y
+  const bend=Math.min(25,Math.abs(dx)*.26)
+  t.el.animate([{transform:`translate(${dx}px,${dy}px)`,color:'var(--green)'},{transform:`translate(${dx*.45}px,${dy*.45-bend}px)`,color:'var(--green)',offset:.46},{transform:'none',color:'var(--ink)'}],{duration:950,easing})
+ }
+ if(id==='1-11'&&i===1){
+  const parts=dest.filter(t=>t.key==='3x')
+  for(const t of parts.slice(1))t.el.animate([{transform:'scale(.75)',opacity:0},{transform:'scale(1.15)',background:'var(--soft)',color:'var(--green)'},{transform:'scale(1)',opacity:1}],{duration:900})
+ }
+}
+
+function studyArt(id,i,last){
+ const u=unit(id),n=bookNo(id)
+ const svg=(content,label,h=135)=>`<svg class="redArt" viewBox="0 0 340 ${h}" role="img" aria-label="${label}" dir="ltr" fill="none" stroke="currentColor">${content}</svg>`
+ const txt=(x,y,t,c='currentColor',size=15)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-family="Cambria Math,serif" fill="${c}" stroke="none">${t}</text>`
+ const a='var(--green)',b='var(--goldInk)'
+ const point=(x,y,c=a,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="none"/>`
+ if(id==='1-11'){
+  if(i===1||i===2)return `<div class="rbScale ${i===2?'cancelled':''}" dir="ltr"><div><span>3x</span><b>−3x</b><span>−2y</span></div><span>=</span><div><span>18</span><b>−3x</b></div></div><small class="scaleCap">${i===1?'الطرح نفسه على الكفّتين يحفظ التساوي.':'المقداران المشطوبان مجموعهما صفر.'}</small>`
+  if(i===5)return `<div dir="ltr" class="signLine"><span>18 × (−1) = −18</span><span>−3x × (−1) = 3x</span><span>−2 × (−1) = 2</span></div>`
+  if(last||i===0)return `<div class="flowRule" dir="ltr"><b>x</b> → ${last?'<span>× 3</span> → <span>− 18</span> → <span>÷ 2</span>':'<span>?</span>'} → <b>y</b></div>`
+ }
+
+ if(['1-22','1-34','1-35','1-62'].includes(id)){
+   const ring=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.6" fill="#ffaf402a" stroke="#ca5218" stroke-width="1.5" class="rbStroke"/>`
+   const trace=d=>`<path d="${d}" stroke="#ca5218" fill="none" class="rbStroke" pathLength="480" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>`
+   const inc=id==='1-62'
+   const fit=inc?'213 189':'148 148'
+   const layer=inc?[trace('M130 139V94'),trace('M130 139V94H62')+ring(130,94),trace('M62 110H100'),trace('M62 110H100V139')+ring(100,110)]:
+   id==='1-22'?[trace('M101 32V130'),trace('M101 32V73H74')+ring(101,73),ring(101,73)+ring(101,87)]:
+   id==='1-34'?[trace('M8 74H141'),ring(66,26),ring(82,37),trace('M45 141C50 77 55 26 66 26C71 26 77 37 82 37C88 37 90 26 95 7')]:
+   [trace('M7 74H141'),ring(33,53)+ring(50,31),ring(78,121),trace('M23 8Q27 52 33 53C38 53 44 31 50 31C62 31 69 121 78 121C84 121 88 47 90 8')]
+   return `<svg viewBox="0 0 ${fit}" dir="ltr" class="redArt tracedGraph" role="img" aria-label="تتبّع الخطوة على رسم السؤال الأصلي"><image width="${fit.split(' ')[0]}" height="${fit.split(' ')[1]}" href="${mathMedia[id]}" preserveAspectRatio="none"/>${layer[i]}</svg>`
+ }
+
+ if(id==='1-13')return `<div class="pairs" dir="ltr">${[5,7,9,11].map((v,j)=>`<span style="--j:${j}">${v} → ${v+2}</span>`).join('')}</div>`
+ if(id==='1-14')return svg(`<path d="M35 65h270M170 5v120" opacity=".38"/><ellipse cx="170" cy="65" rx="110" ry="48" stroke="${a}" stroke-width="2"/>${i?`<path class="rbStroke" d="M170 124V6" stroke="#d36f26" stroke-width="2.6"/>${point(170,17,b)}${point(170,113,b)}${txt(194,68,'0')}`:''}`,'خط رأسي يقطع المنحنى في نقطتين')
+ if(id==='1-21')return svg(`<path d="M28 112H312M170 7V119" opacity=".45"/><path d="M70 112A100 100 0 0 1 270 112" stroke="${a}" stroke-width="2.2"/><path class="rbStroke" d="${i===0?'M70 112H270':i===1?'M170 112V12':'M70 112H270M170 112V12'}" stroke="#ce6826" stroke-width="4"/>${point(70,112)}${point(270,112)}${txt(70,130,'−8')}${txt(270,130,'8')}${txt(154,19,'8')}${txt(159,129,'0')}`,'إسقاط نصف الدائرة على المحور المطلوب')
+ if(id==='1-15'&&i===1)return `<div class="flowRule" dir="ltr"><b>x → 5</b><span>5²</span><span>−3 × 5</span></div>`
+ if(id==='1-36'||id==='1-37'){
+  const z=id==='1-36',y=z?94:45
+  return svg(`<path d="M48 113H292" opacity=".32"/><path d="M55 45H285V${y}" stroke-dasharray="4 5" opacity=".5"/><path d="M55 45L285 ${y}" class="rbStroke" stroke="${a}" stroke-width="3"/>${point(55,45)}${point(285,y)}${txt(55,27,z?'(0, 1)':'(−5, 20)')}${txt(285,y-14,z?'(2, −1)':'(3, 20)')}${txt(170,129,z?'2 − 0 = 2':'3 − (−5) = 8',a)}`,'القاطع بين نقطتي بداية الفترة ونهايتها')
+ }
+ if((id==='2-24'||id==='2-25'||id==='2-22'||id==='2-23')&&i===0){
+   const [x,t,v]=({'2-24':['4','?','256'],'2-25':['2','?','{1:8}'],'2-22':['2','−4','{1:16}'],'2-23':['10','2','100']})[id]
+   return `<div class="flowRule" dir="ltr"><span>${x}<sup>${t}</sup> = ${mexpr(v)}</span> ⇔ <b>log<sub>${x}</sub> ${mexpr(v)} = ${t}</b></div>`
+ }
+ if(u===2&&([10,11,12,13,14,33,34,35,37,38,39,40,41,49].includes(n))&&(i===0||last||n>=37&&i>=2)){
+  const quads={10:4,11:2,12:1,13:3,14:4,33:1,34:3,35:2}
+  let quad=quads[n]
+  if(last&&[33,34,35].includes(n))quad=n===34?2:1
+  let angles=({37:[60,300],38:[60,120,240,300],39:[90,210,270,330],40:[270],41:[60,300],49:[60]})[n]
+  let content=`<circle cx="170" cy="100" r="73" stroke="var(--border)" stroke-width="2"/><path d="M62 100h216M170 7v186" opacity=".4"/>${txt(296,104,'cos')}${txt(187,14,'sin')}`
+  if(quad){
+    const pos=[[170,27],[97,100],[170,173],[243,100]],start=[[243,100],[170,27],[97,100],[170,173]][quad-1]
+    content+=`<path d="M170 100 L${start.join(' ')} A73 73 0 0 0 ${pos[quad-1].join(' ')} Z" fill="var(--soft)" stroke="${a}"/>`
+    for(let j=0;j<4;j++)content+=txt(j===0||j===3?202:138,j<2?74:135,['+ , +','− , +','− , −','+ , −'][j],j+1===quad?a:'var(--muted)')
+  }else if(i>=2){
+    const rays=last?angles:n===39?(i===2?[90,270]:[90,270,330]):n===38?(i===2?[60,120]:angles):n===40?[]:angles.slice(0,1)
+    for(let deg of rays){
+     const rad=deg*Math.PI/180,x=170+73*Math.cos(rad),y=100-73*Math.sin(rad)
+
+     const lx=x+(deg===90||deg===270?-19:(x>169?18:-19)),ly=y+(y>100?14:-6)
+     let mark=txt(lx,ly,deg+'°',a,14)
+     if(n===38||n===41){
+      const numerator=({60:'π',120:'2π',240:'4π',300:'5π'})[deg]
+      mark=txt(lx,ly-5,numerator,a,12)+`<path d="M${lx-10} ${ly-2}h20" stroke="${a}"/>`+txt(lx,ly+10,'3',a,12)
+     }
+     content+=`<path d="M170 100 L${x} ${y}" class="rbStroke" stroke="${a}" stroke-width="2"/>${point(x,y)}${mark}`
+
+    }
+  }else return ''
+  return svg(content,'دائرة الوحدة وعلاقة الموضع الأفقي بجيب التمام والارتفاع بالجيب',202)+(quad?`<small class="scaleCap">${last&&n>=33?'إشارتا نصف الزاوية':'في كل ربع'}، إشارة جيب التمام أولًا ثم الجيب.</small>`:'')
+ }
+ if(u===2&&[15,23,36,42,46].includes(n)&&i<2){
+  const [h,v,c]=({15:['110','75','?'],23:['3','√7','4'],36:['90','90','?'],42:['12','1','?'],46:['ℓ','n','m']})[n]
+  return svg(`<path fill="var(--soft)" stroke="${a}" stroke-width="2" d="M68 113H255V16Z"/><path d="M242 113V100H255 M107 113A39 39 0 0 0 102 95" stroke="${a}"/>${txt(119,108,n===46?'N':n===36?'45°':'θ')}${txt(162,131,h)}${txt(275,70,v)}${txt(153,54,c,a)}<path stroke="#dc782e" class="rbStroke" stroke-width="3" d="${i?'M68 113L255 16':'M255 113V16'}"/>`,'توضيح الضلع المقابل للزاوية والوتر بعد ترتيب المثلث')+`<small class="scaleCap">رسم توضيحي للأضلاع. الملوّن بالبرتقالي هو ${i?'الوتر':'المقابل للزاوية'}.</small>`
+ }
+ if(last)return mPlot(id)
+ return ''
+}
+function redOriginal(id){
+ const page=Q(id)[0],[x,y,w,h,a,b]=redPositions[id]
+ const label=mInfo(id)
+ const content=`<div class="printView"><svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="${label}" dir="ltr">
+ <image x="0" y="0" width="903" height="1228" preserveAspectRatio="none" href="${mathMedia[page]}"/>
+ <ellipse cx="${a}" cy="${b}" rx="${bookNo(id)<10?10:14}" ry="11" fill="#ffc04c" fill-opacity=".22" stroke="#ce6913" stroke-width="1.8" />
+ </svg></div><div class="pageNav">${btn('mPage '+page,ic('book',16)+' الصفحة كاملة','textbtn')}${btn('unfloat','رجوع إلى السؤال','btn')}</div>`
+ overlay(label,content,'originalLayer')
+}
 
 function coachReason(id,part,seq,i){
  const plan=keyWhy[id+(part?'-'+part:'')],k=seq[i],prev=seq[i-1],next=seq[i+1]
@@ -3817,26 +4008,9 @@ function coachReason(id,part,seq,i){
  }
  return ''
 }
-function tSwitch(u,l){
- return `<div class="tSwitch">${ic('book',17)}<select aria-label="دروس الفصل" id="tMobile">${lessons[u].map((_,j)=>`<option value="${tutorPath(u,j)}" ${j===l?'selected':''}>${ar(j+1)}. ${ltitle(u,j)}</option>`).join('')}</select>${link('unit/'+u+'/1','أسئلة الدليل')}</div>`
-}
-document.addEventListener('change',e=>{if(e.target.id==='tMobile')location.hash=prefix+e.target.value})
 
-function mLesson(u,l){
- let list=notesAt(u,l)
- return `<div class="studyTools summaryBar"><label>${ic('stack',17)}<select aria-label="فهرس الأفكار" id="ideasList"><option value="">فهرس الأفكار</option>${list.map(([qs,title],i)=>`<option value="${qs[0]}">${ar(i+1)}. ${title}</option>`).join('')}<option value="end">اختبار الدرس</option></select></label>${btn('calcHelp',ic('grid',16)+' الحاسبة','textbtn')}${questionFinder(u)}</div><div class="readCount"><span>اضغط رقم السؤال للحل وخطوات الآلة</span></div>${list.map(mGroup).join('')}`
-}
-function mDiagram(id){
- let src=raw(id)==='1-t16'?'1-t14':raw(id)
- return mathMedia[src]?`<img class="mDiagram ${src==='4-t9'?'tall':''}" alt="شكل السؤال من الكتاب" src="${mathMedia[src]}">`:''
-}
-function mRationale(id){
- let k=raw(id),data=mathKeys[k]
- return `<div class="mSteps">${mfmt(Q(id)[5])}</div>${mPlot(k)}
- ${data?`<div class="calcLink">${btn('keyDemo '+k,ic('play',16)+' شرح بالآلة خطوة خطوة','btn soft')}<small>${data[1]}</small></div>`:''}${btn('mPage '+Q(id)[0],ic('book',15)+' نصّ السؤال في الكتاب · ص '+ar(Q(id)[0]),'textbtn pageLink')}${tutorLink(k)}`
-}
 function mSource(){
- modal('مصادر الرياضيات',`<p>كتاب الرياضيات ٣ للفصل الدراسي الأول، طبعة ١٤٤٨. أسئلة دليل الدراسة والمراجعة الأحمر في الصفحات ٧٤–٧٨، ١٢٧–١٣٢، ١٦٤–١٦٨، ٢٠٤–٢٠٧.</p><p>حُوّلت التمارين إلى اختيارات للتدريب. بعض المسائل لها أكثر من مطلب، فحلّها على ورقة ثم راجع الخطوات والرسم وصفحة الكتاب. الحلول تعليمية وليست مفتاحًا رسميًا.</p><p>أُدمجت نسخة محلية من <a href="https://mqmrmqr.github.io/MqR-Calculator/?edition=Main" target="_blank" rel="noopener">حاسبة Main</a> من <a href="https://github.com/MqMrMqR/MqR-Calculator" target="_blank" rel="noopener">مستودع صاحبها</a>. راجع <a href="https://support.casio.com/global/ar/calc/manual/fx-570ESPLUS_991ESPLUS_ar/" target="_blank" rel="noopener">دليل كاسيو</a> لوظائف الطراز. المحاكي مستقل وقد يختلف عرض الناتج.</p><details><summary>حقوق الحاسبة والتراخيص</summary><pre dir="ltr" style="white-space:pre-wrap">${safeText(calcLicense)}</pre></details>`)
+ modal('مصادر الرياضيات',`<p>كتاب الرياضيات ٣ للفصل الدراسي الأول، طبعة ١٤٤٨. أسئلة دليل الدراسة والمراجعة الأحمر في الصفحات ٧٤–٧٨، ١٢٧–١٣٢، ١٦٤–١٦٨. بطاقات المصطلحات تلخّص تعريفات الكتاب مع الإحالات إلى صفحاتها. اختبار المفردات من الدليل، ومطابقة التعريفات تدريب غير محسوب.</p><p>حُوّلت التمارين إلى اختيارات للتدريب. بعض المسائل لها أكثر من مطلب، فحلّها على ورقة ثم راجع الخطوات والرسم وصفحة الكتاب. الحلول تعليمية وليست مفتاحًا رسميًا.</p><p>أُدمجت نسخة محلية من <a href="https://mqmrmqr.github.io/MqR-Calculator/?edition=Main" target="_blank" rel="noopener">حاسبة Main</a> من <a href="https://github.com/MqMrMqR/MqR-Calculator" target="_blank" rel="noopener">مستودع صاحبها</a>. راجع <a href="https://support.casio.com/global/ar/calc/manual/fx-570ESPLUS_991ESPLUS_ar/" target="_blank" rel="noopener">دليل كاسيو</a> لوظائف الطراز. المحاكي مستقل وقد يختلف عرض الناتج.</p><details><summary>حقوق الحاسبة والتراخيص</summary><pre dir="ltr" style="white-space:pre-wrap">${safeText(calcLicense)}</pre></details>`)
 }
 let floatLayer
 function dismissFloat(){
@@ -3856,18 +4030,18 @@ function overlay(title,body,kind){
  box.showModal();return box
 }
 function showMPage(n){
- let range=[[74,78],[127,132],[164,168],[204,207]].find(([a,b])=>n>=a&&n<=b)
+ let range=[[74,78],[127,132],[164,168]].find(([a,b])=>n>=a&&n<=b)
  if(!range)return
  let [a,b]=range
  const box=overlay('صفحة '+ar(n)+' من الكتاب',`<div class="pageNav">${n>a?btn('mPage '+(n-1),'السابق','textbtn'):'<span></span>'}${btn('mZoom','تكبير وتصغير','textbtn')}${n<b?btn('mPage '+(n+1),'التالي','textbtn'):'<span></span>'}</div><div class="bookView"><img data-click="mZoom" src="${mathMedia[n]}" alt="صفحة ${n}"></div>`,'bookLayer')
 }
 function calcHelp(){
- overlay('طريقة استخدام الحاسبة',`<div class="calcNotes"><bdi dir="ltr">Casio fx-991ES PLUS · 2nd edition</bdi><p>افتح أي سؤال واضغط «شرح بالآلة خطوة خطوة». اتبع الزر المضيء بنفسك أو شغّل العرض. في الحاسبة الحقيقية ابدأ بالحساب العادي.</p>${stripKeys(['mode','1'])}<p>للكسور والجذور بشكل الكتاب اختر العرض الطبيعي ثم مخرجات الرياضيات إذا طلبتها الشاشة.</p>${stripKeys(['shift','mode','1','1'])}<p>للدرجات اختر ٣ وللراديان اختر ٤ بدلها. تأكد من ظهور D أو R أعلى الشاشة.</p>${stripKeys(['shift','mode','3'])}<p>لإدخال المتغيّر المكتوب بالأحمر فوق القوس الأيمن اضغط</p>${stripKeys(['alpha',')'])}<p>استخدم زر (−) لإشارة العدد السالب، وزر الطرح للفرق بين عددين. السهم الأيمن يخرجك من الأس أو الجذر. زر S⇔D يبدّل بين الكسر والتقريب العشري.</p><p>لحل معادلة تربيعية اضغط MODE ثم ٥ ثم ٣. للتكعيبية اختر ٤ بعد ٥. للجداول اضغط MODE ثم ٧. الآلة تعطي نقاطًا ترسمها على الورق. مع الإثباتات والأسئلة التي تشترط الحل اليدوي، اكتفِ بالتحقق بعد الحل.</p>${btn('keyDemo 1-24','جرّب مثالًا تربيعيًا','btn')}</div>`,'introCalc')
+ overlay('طريقة استخدام الحاسبة',`<div class="calcNotes"><bdi dir="ltr">Casio fx-991ES PLUS · 2nd edition</bdi><p>في الأسئلة الحسابية اضغط «جرّب على الحاسبة». اتبع الزر المضيء بنفسك أو شغّل العرض. في الحاسبة الحقيقية ابدأ بالحساب العادي.</p>${stripKeys(['mode','1'])}<p>للكسور والجذور بشكل الكتاب اختر العرض الطبيعي ثم مخرجات الرياضيات إذا طلبتها الشاشة.</p>${stripKeys(['shift','mode','1','1'])}<p>للدرجات اختر ٣ وللراديان اختر ٤ بدلها. تأكد من ظهور D أو R أعلى الشاشة.</p>${stripKeys(['shift','mode','3'])}<p>لإدخال المتغيّر المكتوب بالأحمر فوق القوس الأيمن اضغط</p>${stripKeys(['alpha',')'])}<p>استخدم زر (−) لإشارة العدد السالب، وزر الطرح للفرق بين عددين. السهم الأيمن يخرجك من الأس أو الجذر. زر S⇔D يبدّل بين الكسر والتقريب العشري.</p><p>لحل معادلة تربيعية اضغط MODE ثم ٥ ثم ٣. للتكعيبية اختر ٤ بعد ٥. للجداول اضغط MODE ثم ٧. الآلة تعطي نقاطًا ترسمها على الورق. مع الإثباتات والأسئلة التي تشترط الحل اليدوي، اكتفِ بالتحقق بعد الحل.</p>${btn('keyDemo 1-24','جرّب مثالًا تربيعيًا','btn')}</div>`,'introCalc')
 }
 const labelsM={calc:'CALC',alpha:'ALPHA',mode:'MODE',shift:'SHIFT',neg:'(−)',sqrt:'√',sq:'x²',pow:'xⁿ',right:'▶',exp:'×10ˣ',sd:'S⇔D'}
 function stripKeys(keys){return `<div dir="ltr" class="keyStrip">${keys.map((k,i)=>`<kbd data-i="${i}">${labelsM[k]||k}</kbd>`).join('')}</div>`}
 function keyDemo(id,part=0){
- const first={'1-36':'المتوسط','1-t12':'المتوسط','1-61':'الدقائق الزائدة','2-21':'العدد الدقيق','2-52':'الأساس ٤','2-53':'زمن ١٥ ألفًا','2-56':'زمن الضعف','2-57':'الزمن','2-58':'الطاقة','2-60':'شدّة ١٠٠','2-61':'الزمن','2-t12':'عدد السكان','2-t16':'المبلغ','3-33':'جيب الضعف','3-34':'جيب الضعف','3-35':'جيب الضعف','3-36':'القطر','3-42':'الجيب','3-t14':'الارتفاع','4-38':'ارتفاع البؤرة','4-39':'مربع نصف القطر'}
+ const first={'1-36':'المتوسط','1-61':'الدقائق الزائدة','2-21':'العدد الدقيق','2-52':'الأساس ٤','2-53':'زمن ١٥ ألفًا','2-56':'زمن الضعف','2-57':'الزمن','2-58':'الطاقة','2-60':'شدّة ١٠٠','2-61':'الزمن','3-33':'جيب الضعف','3-34':'جيب الضعف','3-35':'جيب الضعف','3-36':'القطر','3-42':'الجيب'}
  const parts=[[...mathKeys[id],first[id]||'الطريقة الأولى'],...extraKeys[id]||[]]
  const options=parts.length<2?'':`<div class="partKeys">${parts.map((p,i)=>btn('keyDemo '+id+' '+i,p[2],i===part?'here':'')).join('')}</div>`
  const [seq,hint]=parts[part],table=seq[0]==='mode'&&seq[1]==='7',eqn=seq[0]==='mode'&&seq[1]==='5',ang=seq[0]==='shift'&&seq[1]==='mode'
@@ -3917,54 +4091,24 @@ function keyDemo(id,part=0){
  requestAnimationFrame(fitMath)
 }
 
-function mBefore(id){
- const k=raw(id),more={
- '1-34':'قدّر فترات التزايد والتناقص ومواقع القمم والقيعان لأقرب نصف وحدة.',
- '1-35':'قدّر فترات التغيّر ونوع كل قيمة قصوى وإحداثياتها لأقرب نصف وحدة.',
- '1-61':'اكتب دالة التكلفة على فترتين ومثّلها بيانيًا.',
- '1-64':'استخدم الجدول لتفسّر لماذا عدد الأهداف في ١٤٣٥ قيمة صغرى محلية.',
- '1-t4':'اكتب دالة التكلفة حسب مدة الوقوف، وحدّد المجال.',
- '1-t16':'اكتب المدخل وقيمة الدالة ونوع القيمة القصوى.',
- '2-21':'اكتب دالة العدد بعد أي عدد من الساعات وقرّب عامل الساعة لثلاث منازل.',
- '2-14':'اكتب دالة السكان بعد عدد من السنوات.',
- '2-56':'اكتب دالة المبلغ بدءًا من عام ١٤٢٢.',
- '2-60':'قارن الشدتين، ثم احسب الزيادة بالديسيبل إذا تضاعفت شدة قدرها عشرة أس سالب ثمانية واط لكل متر مربع.',
- '2-t12':'اكتب النموذج من اليوم وقرّب عامل السنة لأربع خانات.',
- '2-t16':'احسب الزمن حتى يتضاعف المبلغ والزمن حتى يبلغ ١٠٠ ألف ريال.',
- '3-36':'أثبت النسبة باستعمال متطابقة نصف الزاوية.',
- '3-t14':'تحقّق من الجيب باستعمال متطابقة ضعف الزاوية.',
- '4-40':'ناقش أثر زيادة نسبة ارتفاع البرج إلى أضيق عرض فيه.'
- }
- let task=more[k]
- if(!task&&unit(id)===0){
-  const n=+k.slice(2)
-  if(n>=44&&n<=47)task='اكتب أيضًا المجموع والفرق والضرب والقسمة وحدّد مجال كل منها.'
-  if(n>=48&&n<=50)task='اكتب التركيبين بالترتيبين قبل التعويض بالعدد.'
-  if(n===51||n===52)task='اكتب صيغة التركيب بعد تحديد مجاله.'
-  if(n>=53&&n<=60)task='ارسم الدالة وعلاقتها العكسية على المحورين نفسيهما.'
- }
- return `<div class="mBefore">${task?`<span>على ورقتك، ${task}</span>`:''}${btn('mPage '+Q(id)[0],ic('book',15)+' صفحة السؤال','textbtn')}</div>`
-}
-
 
 function mPlot(k){
  const inverse={
   '1-53':x=>2*x,'1-54':x=>-4*x+8,'1-55':x=>2*Math.sqrt(x+3),'1-56':x=>1/x-3,'1-57':x=>Math.abs(x)+6,'1-58':x=>x**3,'1-59':x=>-3/(x+6),'1-60':x=>x**3-4*x*x
  }
  const curves={
-  '1-38':[x=>Math.sqrt(x-3)+2,Math.sqrt],'1-39':[x=>-((x-6)**2)-5,x=>x*x],'1-40':[x=>1/(2*(x+7)),x=>1/x],'1-41':[x=>Math.floor(x)/4+3,Math.floor],'1-t18':[x=>-((x+3)**3),x=>x**3],
+  '1-38':[x=>Math.sqrt(x-3)+2,Math.sqrt],'1-39':[x=>-((x-6)**2)-5,x=>x*x],'1-40':[x=>1/(2*(x+7)),x=>1/x],'1-41':[x=>Math.floor(x)/4+3,Math.floor],
+  '1-42':[x=>Math.sqrt(x+2),Math.sqrt],'1-43':[x=>1-Math.sqrt(x-4),Math.sqrt],
   '1-61':[x=>x>=0?40+Math.max(x-500,0)*.2:NaN,null,[-100,700,-10,90,100,10]],
   '1-65':[x=>x>=0&&x<=6?Math.sqrt((9.8*x)**2+49):NaN,null,[-1,7,-10,70,1,10]],
   '2-8':[x=>3**x],'2-9':[x=>-5*2**x],'2-10':[x=>3*4**x-6],'2-11':[x=>3**(2*x)+5],'2-12':[x=>3*.25**(x+3)-1],'2-13':[x=>.6*(2/3)**(x-2)+3],
   '2-26':[x=>2*Math.log10(x)+4],'2-27':[x=>Math.log(x-2)/Math.log(1/3)/6,null,[-2,10,-2,2,2,0.5]],
-  '2-t1':[x=>3**(x-3)+2],'2-t2':[x=>2*.75**(x+1)-3]
+
  }
- const par={'9':[-3,-2,3],'10':[2,-1,-1],'11':[5,3,3,1],'12':[1,5,-4],'13':[7,6,-10,1],'14':[-2,1,-4],'15':[3,-2,-2],'16':[-3,-4,-1,1],'17':[-1,6,-2],'18':[3,-7,1],'t10':[2,10,-2],'t11':[-1,5,3,1]}
- const con={'19':[0,0,3,2],'20':[3,-6,4,5],'21':[5,-3,2,Math.sqrt(3)],'22':[5,2,5,3],'23':[1,4,5,3],'27':[6,-3,Math.sqrt(8),Math.sqrt(30),-1],'28':[-7,6,Math.sqrt(18),6,1],'29':[-1,1,1,2,-1],'30':[1,2,2,2,1],'t7':[0,4,8,5,1],'t8':[-6,-3,6,2,-1],'t12':[5,-3,7,3],'t13':[-3,-6,1,9]}
- let key=k.startsWith('4-')?k.slice(2):'',p=par[key],e=con[key],iv=inverse[k],f=curves[k]
- if(!p&&!e&&!iv&&!f)return ''
+ const iv=inverse[k],f=curves[k]
+ if(!iv&&!f)return ''
  let [x0,x1,y0,y1,dx,dy]=f?.[2]||[-12,12,-8,8,4,2]
- if(e||p){let [h,v,a,b]=e||p,d=Math.max(Math.abs(a),e?b:0,2),t=Math.ceil(d*.49);dx=dy=t;x0=t*Math.round(h/t)-6*t;x1=x0+12*t;y0=t*Math.round(v/t)-4*t;y1=y0+8*t}
+
  const X=x=>Math.round((30+336*(x-x0)/(x1-x0))*10)/10,Y=y=>Math.round((14+224*(y1-y)/(y1-y0))*10)/10
  let b='',caption=''
  const path=(pts,c='#087b76',d=false,w=2.5)=>{
@@ -3979,26 +4123,11 @@ function mPlot(k){
  }
  const pts=(a,z,fn)=>Array.from({length:601},(_,i)=>fn(a+(z-a)*i/600))
  const fn=(g,c,d=false)=>path(pts(x0,x1,x=>[x,g(x)]),c,d)
- const pin=(x,y,c='#c95323')=>{b+=dot(X(x),Y(y),3.9,c)}
+
  for(let x=x0;x<=x1;x+=dx)b+=ln(X(x),14,X(x),238,x===0?ink:'#dde8ef',x===0?1.4:1)+label(X(x),254,x,ink,11)
  for(let y=y0;y<=y1;y+=dy)b+=ln(30,Y(y),366,Y(y),y===0?ink:'#dde8ef',y===0?1.4:1)+label(14,Y(y)+3.5,y,ink,11)
  b+=label(382,250,'x',ink,13)+label(15,9,'y',ink,12)
- if(p){
-  const [h,v,a,horiz]=p
-  if(horiz){path(pts(y0,y1,y=>[h+(y-v)**2/(4*a),y]));pin(h+a,v);b+=ln(X(h-a),14,X(h-a),238,red,1.3,'4 4')}
-  else{fn(x=>v+(x-h)**2/(4*a));pin(h,v+a);b+=ln(30,Y(v-a),366,Y(v-a),red,1.3,'4 4')}
-  pin(h,v,blue);caption='الرأس بالأزرق والبؤرة بالبرتقالي والخط المتقطّع هو الدليل'
- }else if(e){
-  let [h,v,a,b0,kind]=e
-  if(kind)for(let sign of [-1,1]){
-   fn(x=>v+sign*b0/a*(x-h),'#b67148',true)
-   path(pts(-3,3,t=>kind===1?[h+sign*a*Math.cosh(t),v+b0*Math.sinh(t)]:[h+a*Math.sinh(t),v+sign*b0*Math.cosh(t)]))
-  }
-  else path(pts(0,2*Math.PI,t=>[h+a*Math.cos(t),v+b0*Math.sin(t)]))
-  pin(h,v,blue)
-  for(let sign of [-1,1])if(kind?kind===1:a>b0)pin(h+sign*a,v);else pin(h,v+sign*b0)
-  caption='المركز بالأزرق والرأسان بالبرتقالي'+(kind?' والخطّان المتقطّعان للتقارب':'')
- }else if(iv){
+ if(iv){
   fn(x=>x,'#a4b5bd',true);fn(iv);path(pts(x0,x1,x=>[iv(x),x]),'#cb672b')
   caption='الأصل بالأخضر والعلاقة العكسية بالبرتقالي'
  }else{
