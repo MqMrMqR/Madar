@@ -1289,3 +1289,117 @@ body .opt>div{min-width:0}
 .math .printedVocabList summary{cursor:pointer;color:var(--green);font-weight:bold}
 .math .printedVocabList div{display:flex;gap:4px 12px;flex-wrap:wrap;padding:8px 0}
 .math .printedVocabList span{white-space:nowrap;font-weight:500;color:var(--ink)}
+
+
+/* Calculator guide */
+.math .inlineRoute{display:flex;align-items:center;gap:6px;font-size:14px;flex-wrap:wrap;color:var(--muted)}
+.math .inlineRoute bdi{font:600 14px/1.5 Arial,sans-serif;color:var(--ink)}
+.math .inlineRoute bdi:last-child{margin-inline-start:6px}
+.math .typeLine button{padding:0;display:flex;border-radius:8px}
+.math .typeLine button:hover kbd,.math .typeLine button:focus-visible kbd{background:#ffda78;color:#322206;border-color:#d79619}
+.math .pressHint{display:block;margin:-3px 0 10px;font-size:13px;color:var(--muted)}
+.math .trailCoach .coach{display:flex;flex-direction:column;gap:7px;padding:4px 7px;font-size:15px}
+.math .trailCoach .coach>*{flex:none;order:0;margin:0}
+.math .trailCoach .coach .coachQuestion{order:0;margin:0;padding:10px 12px;font-size:17px;min-width:0}
+.math .trailCoach .coach .keyControls{order:0;justify-content:space-between}
+.math .trailCoach .coach>small.trailHelp{display:block;order:3;line-height:1.6}
+.math .trailCoach .coach .coachNext{order:2}
+.math .trailCoach .modeGuide{border:0;margin:0;padding:0;max-width:100%;background:none}
+.math .trailCoach .modeGuide summary{list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;cursor:pointer;line-height:1.6;font-size:14px;font-weight:600;color:var(--ink);padding:6px 0}
+.math .trailCoach .modeGuide summary::-webkit-details-marker{display:none}
+.math .trailCoach .modeGuide summary:after{display:none}
+.math .trailCoach .modeRoute{padding:4px 6px;border-radius:5px;font:600 14px/1.25 Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.math .trailCoach .modeRoute.goldEntry{background:#ffdb7b;color:#382301}
+.math .trailCoach .whyMode{color:var(--green);margin-inline-start:auto}
+.math .trailCoach .whyMode:after{content:" ＋";font-weight:bold}
+.math .trailCoach [open] .whyMode:after{content:" −"}
+.math .trailCoach .modeDetails{padding:12px;line-height:1.85;background:var(--bg);border-radius:10px;max-height:32dvh;font-size:14px;overflow:auto}
+.math .trailCoach .modeDetails .refTitle{margin-top:10px;font-weight:bold;color:var(--green)}
+.math .trailCoach .trailExpr{direction:ltr;overflow-x:auto;line-height:1.5;padding:6px 0;text-align:center;max-width:100%;scrollbar-width:thin}
+.math .trailCoach .trailExpr .mx{font-size:23px;line-height:1.6}
+.math .trailCoach .trailExpr .mx sup{font-size:.8em;line-height:1.35}
+.math .trailCoach .trailValue{display:inline-block;background:transparent;cursor:pointer;line-height:1.1;color:inherit;font-family:inherit;font-size:1em;font-weight:inherit;padding:.08em .12em;margin:0 .08em;box-sizing:border-box;border-radius:4px;border:0;border-bottom:1px dotted var(--muted);vertical-align:baseline;direction:ltr}
+.math .trailCoach .trailValue:is(:hover,:focus-visible){box-shadow:0 0 0 1px #dfa42a}
+.math .trailCoach .trailValue.goldEntry{color:#382301;background:#ffdb7b;border-color:#d6980f;font-weight:bold;animation:markValue .22s ease-out}
+@keyframes markValue{from{box-shadow:0 0 0 4px #f7c45fa6}to{box-shadow:0 0 0 1px #dfa42a}}
+.math .trailCoach .eqCells [data-coefficient]{cursor:pointer}
+.math .trailCoach .trailFields{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;margin:7px 0 2px;border-top:1px solid var(--border);padding:9px 0 2px;color:var(--muted);font:600 14px/1.4 Arial,sans-serif}
+.math .trailCoach .trailFields>span{display:inline-flex;align-items:center;gap:6px}
+.math .trailCoach .trailFields .trailValue{font-size:17px;color:var(--ink)}
+.math .trailCoach .trailFields .trailValue.goldEntry{color:#382301}
+.math .trailCoach .keyState{display:flex;align-items:center;min-height:32px;margin:1px 0;font-size:14px;line-height:1.5}
+.math .trailCoach .keyState bdi{display:inline-block;font:700 16px/1.3 Arial,sans-serif;direction:ltr}
+.math .trailCoach .trailTag{color:var(--muted);font-size:14px}
+.math .trailCoach .trailTag bdi{margin-inline:3px;color:var(--ink)}
+.math .trailCoach .coach .keyNote{min-height:5em;padding:11px 13px;line-height:1.7;font-size:16px;text-align:right;display:flex;align-items:center}
+.math .trailCoach .coach .keyStrip{margin:0}
+.math .trailCoach.trailEnd .coach>small.trailHelp{display:none}
+@media(max-width:620px){
+ .math .trailCoach{max-height:98dvh;width:min(98vw,520px)}
+ .math .trailCoach .modalHead{padding:6px 12px}
+ .math .trailCoach .modalHead h3{font-size:15px}
+ .math .trailCoach .modalHead .round{height:34px;width:34px}
+ .math .trailCoach .calcGrid{gap:4px;padding:5px 8px 9px}
+ .math .trailCoach .coach{padding:0 4px;gap:3px}
+ .math .trailCoach .coach .coachQuestion{padding:3px 6px}
+ .math .trailCoach .coach .keyNote{min-height:4.5em;font-size:14px;line-height:1.55;padding:6px 9px}
+ .math .trailCoach .coach .keyState,.math .trailCoach .coach .trailTag,.math .trailCoach .coach .keyState small{font-size:12px;min-height:0}
+ .math .trailCoach .coach .keyState bdi{font-size:14px}
+ .math .trailCoach .trailFields{gap:4px 12px;padding:5px 0 0;margin:3px 0;font-size:13px}
+ .math .trailCoach .trailExpr{padding:4px 0}
+ .math .trailCoach .trailExpr .mx{font-size:20px}
+ .math .trailCoach .coach>small.trailHelp{font-size:12px}
+ .math .trailCoach .modeGuide summary{font-size:12px;gap:3px 5px;padding:5px 1px}
+ .math .trailCoach .modeGuide .modeRoute{font-size:12px;padding:3px 4px}
+ .math .trailCoach .modeDetails{font-size:13px}
+ .math .trailCoach .coach .keyStrip{padding-block:3px 6px}
+ .math .trailCoach .coach .keyStrip kbd{font-size:14px;height:33px}
+ .math .trailCoach .coach .chooseSeed select{font-size:15px;min-height:33px;padding:3px 8px}
+ .math .valueCoach.trailCoach.guidedCalc .calcGrid iframe,.math .valueCoach.trailCoach.guidedCalc .calcGrid:has(.partKeys) iframe{height:clamp(226px,calc(100dvh - 427px),46dvh)}
+ .math .trailCoach .coach .partKeys{margin:0}
+ .math .trailCoach.trailEnd .coach .coachNext{display:flex;min-height:36px;padding-block:6px}
+ .math .trailCoach .coach .coachNext[hidden]{display:none}
+}
+@media(max-width:360px){
+ .math .trailCoach .modeGuide summary,.math .trailCoach .modeGuide .modeRoute{font-size:11px}
+ .math .trailCoach .whyMode:after{content:""}
+ .math .trailCoach .trailFields{gap:6px}
+ .math .trailCoach .trailFields>span{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){.math .trailCoach .trailValue.goldEntry{animation:none}}
+
+.math .trailCoach .coach .eqCells:has(.goldEntry)+.eqCue{display:none}
+.math .trailCoach .trailExpr sup:has(.mf){display:inline-block;vertical-align:super;transform:translateY(-.1em)}
+.math .trailCoach .trailExpr .mf sup .mf{font-size:1em}
+@media(max-width:620px){
+ .math .trailCoach{max-width:calc(100vw - 10px);max-height:calc(100dvh - 12px);border-radius:16px}
+ .math .trailCoach .coach .trailHelp{text-align:center}
+ .math .trailCoach .calcGrid{padding:4px 6px 7px;gap:3px}
+ .math .trailCoach .coach .keyControls{background:var(--card);z-index:2;position:sticky;bottom:0;padding-block:3px}
+ .math .trailCoach .coach .partKeys:has(button:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .math .trailCoach .coach .partKeys:has(button:nth-child(4)) button{font-size:12px;line-height:1.4;padding-block:4px}
+ .math .trailCoach .coach .keyState{margin:2px 0}
+ .math .valueCoach.trailCoach.guidedCalc .calcGrid iframe,.math .valueCoach.trailCoach.guidedCalc .calcGrid:has(.partKeys) iframe{height:clamp(194px,calc(100dvh - 426px),45dvh)}
+ .math .valueCoach.trailCoach.guidedCalc .calcGrid:has(.trailFields) iframe,
+ .math .valueCoach.trailCoach.guidedCalc .calcGrid:has(.mf .mf) iframe,
+ .math .valueCoach.trailCoach.guidedCalc.manyParts .calcGrid iframe{height:clamp(190px,calc(100dvh - 463px),42dvh)}
+ .math .trailCoach .coach .partKeys{justify-content:center}
+ .math .trailCoach .coach .partKeys button{min-height:31px}
+}
+@media(max-width:620px) and (max-height:740px){
+ .math .trailCoach .coach .keyNote{font-size:13px;min-height:3.95em;padding:5px 7px}
+ .math .trailCoach .coach .keyStrip kbd{font-size:13px;height:30px}
+ .math .trailCoach .coach .keyControls .btn{min-height:34px}
+ .math .trailCoach .coach .partKeys:has(button:nth-child(4)) button{min-height:27px}
+ .math .trailCoach .coach .trailExpr .mx{font-size:18px}
+}
+/* Keep the radical joined to its bar even when it spans nested fractions. */
+.math .trailCoach .trailExpr .mr:has(.mf)>span:first-child{
+ display:block;position:relative;align-self:stretch;transform:none;width:.88em;color:transparent
+}
+.math .trailCoach .trailExpr .mr:has(.mf)>span:first-child::after{
+ content:"";position:absolute;inset:0 -1px 0 0;background:var(--ink);
+ clip-path:polygon(0 55%,21% 50%,42% 83%,93% 0,100% 0,44% 99%,38% 99%,16% 54%,0 58%)
+}
+.math .trailCoach .trailExpr .mr:has(.mf)>span+span{padding-block:4px}
+.math .trailCoach .trailValue:focus-visible,.math .trailCoach .modeGuide summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
